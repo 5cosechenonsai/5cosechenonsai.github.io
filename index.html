@@ -411,7 +411,7 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
     <div class="wrap">
       <div class="sec-head">
         <h2>Vero o falso?</h2>
-        <p>Il gioco della serie: 10 affermazioni, una alla volta, pescate a caso da un serbatoio di 36 argomenti su Roma e Venezia — così ogni partita cambia. In più, la prima affermazione è sempre la domanda speciale del giorno, sulla città del video di oggi. Alcune affermazioni sono vere, altre sono trappole plausibili: tu devi solo decidere, vero o falso?</p>
+        <p>Il gioco della serie, ora in modalità libera: tutte le domande miste insieme, senza limite di punti e senza fine obbligata. Giochi quanto vuoi, accumuli punti, costruisci la tua serie di risposte giuste e quando decidi tu termini e salvi il punteggio in classifica. Solo gloria, nessun premio: conta arrivare in testa.</p>
       </div>
       <div class="game-card">
         <div class="game-main">
@@ -420,26 +420,26 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
             <h3>Quanto ne sai davvero?</h3>
             <p class="game-intro">Niente timer e niente fretta: leggi l'affermazione, fidati dell'istinto o della memoria, e scopri subito se ci hai preso — con la spiegazione, così la prossima volta la sai.</p>
             <div class="daily-banner" role="note">
-              <span class="star" aria-hidden="true">⭐</span>
+              <span class="star" aria-hidden="true">♾️</span>
               <div>
-                <b id="dailyBannerTitle">Domanda del giorno</b>
-                <span id="dailyBannerText">La prima affermazione della partita è speciale: riguarda la città del video di oggi e vale 1 punto, come tutte le altre.</span>
+                <b>Modalità libera infinita</b>
+                <span>Niente più limite dei 10 punti: tutte le domande sono mescolate insieme e si va avanti finché vuoi tu.</span>
               </div>
             </div>
             <ul class="game-rules">
-              <li><span class="n">1</span><span>10 affermazioni, una alla volta: 5 vere e 5 false, pescate a caso da 36 argomenti. Rigiocando, cambiano.</span></li>
-              <li><span class="n">2</span><span>La prima è la domanda del giorno sulla città del video. Ogni risposta giusta vale 1 punto: punteggio finale su 10.</span></li>
-              <li><span class="n">3</span><span>Alla fine entra in classifica e sfida un amico condividendo il tuo punteggio.</span></li>
+              <li><span class="n">1</span><span>Tutte le 46 domande miste insieme, una alla volta, senza ripetizioni finché il mazzo non finisce: poi si rimescola e si continua.</span></li>
+              <li><span class="n">2</span><span>Ogni risposta giusta vale 1 punto. Se sbagli non finisce niente: perdi la serie, ma continui a giocare e ad accumulare punti.</span></li>
+              <li><span class="n">3</span><span>Quando vuoi, premi “Termina e salva”: scrivi il nome, entra in classifica e sfida un amico col tuo punteggio.</span></li>
             </ul>
             <button type="button" class="btn btn-yellow" id="gameStartBtn">Inizia a giocare ▶</button>
           </div>
 
           <div id="gamePlay" hidden>
             <div class="game-progress-row">
-              <span id="gameCounter">Affermazione 1 di 10</span>
-              <span class="score-live" id="gameScoreLive">Punti: 0</span>
+              <span id="gameCounter">Domanda 1</span>
+              <span class="score-live" id="gameScoreLive">Punti: 0 · Serie: 0</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="Avanzamento del gioco" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="gameProgress">
+            <div class="progress-track" role="progressbar" aria-label="Precisione nelle risposte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gameProgress">
               <div class="progress-fill" id="gameProgressFill"></div>
             </div>
             <div class="statement" id="gameStatementBox">
@@ -455,11 +455,13 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
               <p id="gameFeedbackText"></p>
             </div>
             <button type="button" class="btn btn-navy game-next" id="gameNextBtn" hidden>Prossima affermazione →</button>
+            <button type="button" class="btn btn-ghost game-next" id="gameEndBtn" disabled>🏁 Termina e salva il punteggio</button>
           </div>
 
           <div id="gameEnd" hidden>
-            <span class="pill"><span class="dot"></span> Partita finita</span>
-            <div class="final-score"><span id="finalScore">0</span><small> / 10</small></div>
+            <span class="pill"><span class="dot"></span> Partita terminata da te</span>
+            <div class="final-score"><span id="finalScore">0</span><small> punti</small></div>
+            <p class="game-end-msg" id="finalStats"></p>
             <div><span class="level-name" id="finalLevel"></span></div>
             <p class="game-end-msg" id="finalMsg"></p>
             <div class="share-box">
@@ -483,15 +485,16 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
         <aside class="game-board" aria-labelledby="board-title">
           <h3 id="board-title">🏆 La classifica</h3>
           <ul class="tiers">
-            <li><span>Leggenda del “lo sapevi!”</span><span class="range">10</span></li>
-            <li><span>Cacciatore di curiosità</span><span class="range">7–9</span></li>
-            <li><span>Curioso in allenamento</span><span class="range">4–6</span></li>
-            <li><span>Turista distratto</span><span class="range">0–3</span></li>
+            <li><span>Leggenda del “lo sapevi!”</span><span class="range">35+ punti</span></li>
+            <li><span>Cacciatore di curiosità</span><span class="range">20–34</span></li>
+            <li><span>Curioso in allenamento</span><span class="range">10–19</span></li>
+            <li><span>Turista distratto</span><span class="range">0–9</span></li>
           </ul>
           <h4>Migliori punteggi</h4>
+          <p class="board-note" id="boardStatus">Classifica su questo dispositivo — classifica generale in arrivo.</p>
           <p class="leader-empty" id="leaderEmpty">Ancora nessuno in classifica: la prima partita è la tua occasione per partire in testa.</p>
           <ol class="leader-list" id="leaderList"></ol>
-          <p class="board-note">Questa classifica vale solo per questa visita: se ricarichi o chiudi la pagina, si azzera e si riparte da zero. Non viene salvato niente e il tuo nome non lo vede nessuno fuori da questo schermo. Per sfidare qualcuno lontano, condividi il punteggio a fine partita: ogni partita pesca domande diverse dal serbatoio, più la domanda del giorno sulla città del video.</p>
+          <p class="board-note">Per ora i punteggi si salvano su questo dispositivo e restano anche se ricarichi la pagina. La classifica generale condivisa, uguale per tutti i visitatori, arriva appena colleghiamo il database gratuito: da quel momento nome e punteggio salvati saranno visibili a tutti. Nessun premio in palio, solo gloria e primo posto.</p>
         </aside>
       </div>
     </div>
@@ -763,100 +766,123 @@ var DAILY_CITIES=[
 ];
 var OK_PHRASES=["Esatto!","Proprio così!","Colpo sicuro!","Questa la sapevi!","Giusto in pieno!","Bella, senza esitazioni!"];
 var KO_PHRASES=["Eh no, questa era una trappola.","Quasi! Ma non è così.","Qui ti ha fregato.","No — ed è proprio il bello:","Sbagliato, ma da ora lo sai:","Questa era inventata di sana pianta."];
-var game={questions:[],index:0,score:0,answered:false,saved:false};
-/* Classifica solo in memoria, per questa visita: ricaricando la pagina
-   si azzera. Nessun salvataggio nel browser, così il sito resta
-   condivisibile con link pubblico. */
+var game={deck:[],current:null,score:0,answeredCount:0,streak:0,bestStreak:0,answered:false,saved:false,lastTopic:-1};
+/* CLASSIFICA — locale persistente ora, generale condivisa appena collegato il backend.
+   Per attivare la classifica reale (gratis, stasera con Andrea):
+   1) Creare account gratuito su supabase.com e un nuovo progetto.
+   2) SQL Editor: creare tabella public.leaderboard
+      (id bigint generated always as identity primary key,
+       name text not null check (char_length(name) between 1 and 24),
+       score int not null check (score>=0),
+       answered int not null check (answered>=1 and score<=answered),
+       accuracy int not null check (accuracy between 0 and 100),
+       best_streak int not null default 0 check (best_streak>=0),
+       created_at timestamptz not null default now());
+      alter table public.leaderboard enable row level security;
+      create policy "lettura pubblica" on public.leaderboard for select using (true);
+      create policy "inserimento pubblico controllato" on public.leaderboard for insert with check (char_length(name) between 1 and 24 and score>=0 and answered>=1 and score<=answered and accuracy between 0 and 100);
+      (Nessuna policy update/delete: nessuno può modificare o cancellare punteggi altrui.)
+   3) Settings > API: copiare Project URL e anon public key qui sotto.
+      La anon key è pubblica per design: la protezione è nelle policy RLS qui sopra.
+   4) Ripubblicare il sito: l'etichetta diventa "Classifica generale online". */
+var LEADERBOARD_BACKEND={provider:'supabase',url:'',anonKey:'',table:'leaderboard'};
 var LEADERBOARD_MAX=10;
+var LOCAL_KEY='5cose-vero-falso-classifica-v2';
+function backendReady(){return !!(LEADERBOARD_BACKEND.url&&LEADERBOARD_BACKEND.anonKey);}
 function sortLeaderboard(list){
-  return list.slice().sort(function(a,b){return b.score-a.score||a.when-b.when;});
+  return list.slice().sort(function(a,b){return b.score-a.score||(b.accuracy||0)-(a.accuracy||0)||a.when-b.when;});
 }
-var leaderboard=[];
+function loadLocalLeaderboard(){
+  try{var raw=localStorage.getItem(LOCAL_KEY);var list=raw?JSON.parse(raw):[];return Array.isArray(list)?list:[];}
+  catch(e){return [];}
+}
+function saveLocalLeaderboard(){
+  try{localStorage.setItem(LOCAL_KEY,JSON.stringify(leaderboard));}catch(e){}
+}
+var leaderboard=loadLocalLeaderboard();
+function setBoardStatus(text){var el=document.getElementById('boardStatus');if(el)el.textContent=text;}
+function backendHeaders(extra){
+  var h={'apikey':LEADERBOARD_BACKEND.anonKey,'Authorization':'Bearer '+LEADERBOARD_BACKEND.anonKey};
+  if(extra)for(var k in extra)h[k]=extra[k];
+  return h;
+}
+function fetchGlobalLeaderboard(){
+  if(!backendReady()){setBoardStatus('Classifica su questo dispositivo — classifica generale in arrivo.');return;}
+  var url=LEADERBOARD_BACKEND.url.replace(/\/$/,'')+'/rest/v1/'+LEADERBOARD_BACKEND.table+
+    '?select=name,score,answered,accuracy,best_streak,created_at&order=score.desc,accuracy.desc,created_at.asc&limit='+LEADERBOARD_MAX;
+  fetch(url,{headers:backendHeaders()}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  }).then(function(rows){
+    leaderboard=rows.map(function(r){return{name:r.name,score:r.score,answered:r.answered,accuracy:r.accuracy,bestStreak:r.best_streak,when:Date.parse(r.created_at)||0};});
+    setBoardStatus('🌍 Classifica generale online: uguale per tutti i visitatori.');
+    renderLeaderboard(null);
+  }).catch(function(){
+    leaderboard=loadLocalLeaderboard();
+    setBoardStatus('Classifica generale non raggiungibile ora: mostro quella su questo dispositivo.');
+    renderLeaderboard(null);
+  });
+}
+function pushGlobalScore(entry){
+  var url=LEADERBOARD_BACKEND.url.replace(/\/$/,'')+'/rest/v1/'+LEADERBOARD_BACKEND.table;
+  return fetch(url,{method:'POST',headers:backendHeaders({'Content-Type':'application/json','Prefer':'return=minimal'}),
+    body:JSON.stringify({name:entry.name,score:entry.score,answered:entry.answered,accuracy:entry.accuracy,best_streak:entry.bestStreak})})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);});
+}
 
 function shuffle(arr){
   var a=arr.slice();
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
   return a;
 }
+function accuracy(){return game.answeredCount?Math.round(game.score/game.answeredCount*100):0;}
 function levelFor(score){
-  if(score>=10)return{name:"Leggenda del “lo sapevi!”",msg:"Dieci su dieci: o hai guardato tutti i video con attenzione, o Roma e Venezia non hanno segreti per te. Chapeau."};
-  if(score>=7)return{name:"Cacciatore di curiosità",msg:"Ottimo fiuto: le trappole ti hanno quasi sempre mancato. Ancora una partita e la leggenda è a portata di mano."};
-  if(score>=4)return{name:"Curioso in allenamento",msg:"Buona base, qualche trappola ti ha preso. Rigioca: le affermazioni si mescolano e cambiano faccia."};
-  return{name:"Turista distratto",msg:"Le trappole hanno vinto questa volta, ma ora sai dieci cose in più. La rivincita è qui sotto — e le domande cambieranno."};
+  if(score>=35)return{name:"Leggenda del “lo sapevi!”",msg:"Trentacinque punti e oltre: o hai guardato tutti i video con attenzione, o le curiosità non hanno segreti per te. Chapeau."};
+  if(score>=20)return{name:"Cacciatore di curiosità",msg:"Ottimo fiuto e bella resistenza: le trappole ti hanno quasi sempre mancato."};
+  if(score>=10)return{name:"Curioso in allenamento",msg:"Buona base, qualche trappola ti ha preso. Rigioca: le domande si mescolano tutte insieme."};
+  return{name:"Turista distratto",msg:"Le trappole hanno vinto questa volta, ma ora sai diverse cose in più. La rivincita è qui sotto."};
 }
-/* Città del video di oggi (data italiana): 11–20 dicembre 2026 nell'ordine
-   della serie, poi si ruota tra le dieci città. */
-function romeToday(){
-  try{
-    var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
-    return{year:+parts[0],month:+parts[1],day:+parts[2]};
-  }catch(err){
-    var n=new Date();return{year:n.getFullYear(),month:n.getMonth()+1,day:n.getDate()};
-  }
+/* Tutte le domande miste: argomenti del serbatoio + domande delle città,
+   in un unico mazzo. Senza ripetizioni finché il mazzo non finisce,
+   poi rimescola evitando di riproporre subito l'ultima uscita. */
+function allTopics(){return TOPICS.concat(DAILY_CITIES);}
+function buildDeck(){
+  var idx=allTopics().map(function(_,i){return i;});
+  var deck=shuffle(idx);
+  if(deck.length>1&&deck[0]===game.lastTopic){var t=deck[0];deck[0]=deck[1];deck[1]=t;}
+  return deck;
 }
-function dailyQuestion(){
-  var t=romeToday();
-  var diff=Math.round((Date.UTC(t.year,t.month-1,t.day)-Date.UTC(2026,11,11))/86400000);
-  var idx=((diff%DAILY_CITIES.length)+DAILY_CITIES.length)%DAILY_CITIES.length;
-  var entry=DAILY_CITIES[idx];
-  /* Vera o falsa in modo stabile per quel giorno: chi rigioca oggi
-     ritrova la stessa domanda del giorno, le altre 9 cambiano. */
-  var seed=t.year*372+t.month*31+t.day,hash=0;
-  for(var i=0;i<entry.city.length;i++){hash=(hash*33+entry.city.charCodeAt(i)+seed)%997;}
-  var isTrue=hash%2===0;
-  var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-  return{city:entry.city,text:isTrue?entry.vero:entry.falso,answer:isTrue,why:entry.why,
-         dateLabel:t.day+' '+mesi[t.month-1]+' '+t.year};
+function drawQuestion(){
+  if(!game.deck.length)game.deck=buildDeck();
+  var ti=game.deck.pop();
+  game.lastTopic=ti;
+  var topic=allTopics()[ti];
+  var isTrue=Math.random()<0.5;
+  return{text:isTrue?topic.vero:topic.falso,answer:isTrue,why:topic.why};
 }
-function refreshDailyBanner(){
-  var d=dailyQuestion();
-  var title=document.getElementById('dailyBannerTitle');
-  var text=document.getElementById('dailyBannerText');
-  if(title)title.textContent='⭐ Domanda del giorno — '+d.city;
-  if(text)text.textContent='Oggi, '+d.dateLabel+', la città del video è '+d.city+': la prima affermazione della partita riguarda proprio lei. Vale 1 punto, come tutte le altre — il punteggio resta su 10.';
-  return d;
+function updateLiveStats(){
+  document.getElementById('gameCounter').textContent='Domanda '+(game.answeredCount+1)+' · risposte date: '+game.answeredCount;
+  document.getElementById('gameScoreLive').textContent='Punti: '+game.score+' · Serie: '+game.streak+' · Precisione: '+accuracy()+'%';
+  var bar=document.getElementById('gameProgress');
+  bar.setAttribute('aria-valuenow',String(accuracy()));
+  document.getElementById('gameProgressFill').style.width=accuracy()+'%';
+  document.getElementById('gameEndBtn').disabled=game.answeredCount<1;
 }
 function startGame(){
-  var daily=dailyQuestion();
-  /* 9 argomenti pescati a caso dai 36 del serbatoio + la domanda del giorno.
-     Totale sempre 5 vere e 5 false, contando anche quella del giorno. */
-  var topics=shuffle(TOPICS).slice(0,9);
-  var trueNeeded=daily.answer?4:5;
-  var rest=shuffle(topics.map(function(t,i){
-    var isTrue=i<trueNeeded;
-    return{text:isTrue?t.vero:t.falso,answer:isTrue,why:t.why,daily:false};
-  }));
-  game.questions=[{text:daily.text,answer:daily.answer,why:daily.why,daily:true,city:daily.city}].concat(rest);
-  game.index=0;game.score=0;game.answered=false;game.saved=false;
+  game.deck=buildDeck();game.score=0;game.answeredCount=0;game.streak=0;game.bestStreak=0;
+  game.answered=false;game.saved=false;
   document.getElementById('gameStart').hidden=true;
   document.getElementById('gameEnd').hidden=true;
   document.getElementById('gamePlay').hidden=false;
   showQuestion();
 }
 function showQuestion(){
-  var q=game.questions[game.index];
+  game.current=drawQuestion();
   game.answered=false;
-  document.getElementById('gameCounter').textContent='Affermazione '+(game.index+1)+' di 10';
-  document.getElementById('gameScoreLive').textContent='Punti: '+game.score;
-  var bar=document.getElementById('gameProgress');
-  bar.setAttribute('aria-valuenow',String(game.index));
-  document.getElementById('gameProgressFill').style.width=(game.index*10)+'%';
+  updateLiveStats();
   var st=document.getElementById('gameStatement');
-  st.textContent=q.text;
-  var box=document.getElementById('gameStatementBox');
-  var label=document.getElementById('gameQLabel');
-  if(q.daily){
-    box.classList.add('daily');
-    label.innerHTML='';
-    var tag=document.createElement('span');tag.className='daily-tag';
-    tag.textContent='⭐ Domanda del giorno · '+q.city;
-    label.appendChild(tag);
-    label.appendChild(document.createTextNode(' vale 1 punto'));
-    document.getElementById('gameCounter').textContent='Affermazione 1 di 10 · città del video di oggi';
-  }else{
-    box.classList.remove('daily');
-    label.textContent='Vero o falso?';
-  }
+  st.textContent=game.current.text;
+  document.getElementById('gameStatementBox').classList.remove('daily');
+  document.getElementById('gameQLabel').textContent='Vero o falso?';
   ['btnVero','btnFalso'].forEach(function(id){
     var b=document.getElementById(id);
     b.disabled=false;b.classList.remove('picked');
@@ -866,43 +892,44 @@ function showQuestion(){
   st.focus({preventScroll:true});
 }
 function answer(choice){
-  if(game.answered)return;
+  if(game.answered||!game.current)return;
   game.answered=true;
-  var q=game.questions[game.index];
+  var q=game.current;
   var right=choice===q.answer;
-  if(right)game.score++;
+  game.answeredCount++;
+  if(right){game.score++;game.streak++;if(game.streak>game.bestStreak)game.bestStreak=game.streak;}
+  else{game.streak=0;}
   var picked=document.getElementById(choice?'btnVero':'btnFalso');
   picked.classList.add('picked');
   document.getElementById('btnVero').disabled=true;
   document.getElementById('btnFalso').disabled=true;
-  document.getElementById('gameScoreLive').textContent='Punti: '+game.score;
-  var bar=document.getElementById('gameProgress');
-  bar.setAttribute('aria-valuenow',String(game.index+1));
-  document.getElementById('gameProgressFill').style.width=((game.index+1)*10)+'%';
+  updateLiveStats();
   var fb=document.getElementById('gameFeedback');
   fb.className='game-feedback '+(right?'ok':'ko');
-  var phrase=right?OK_PHRASES[game.index%OK_PHRASES.length]:KO_PHRASES[game.index%KO_PHRASES.length];
-  document.getElementById('gameFeedbackTitle').textContent=phrase+(right?' +1 punto':'');
+  var phrase=right?OK_PHRASES[game.answeredCount%OK_PHRASES.length]:KO_PHRASES[game.answeredCount%KO_PHRASES.length];
+  document.getElementById('gameFeedbackTitle').textContent=phrase+(right?' +1 punto':' Serie azzerata, si continua!');
   document.getElementById('gameFeedbackText').textContent='Era '+(q.answer?'VERO':'FALSO')+'. '+q.why;
   fb.hidden=false;
   var next=document.getElementById('gameNextBtn');
-  next.textContent=game.index===9?'Vedi il tuo punteggio →':'Prossima affermazione →';
+  next.textContent='Prossima affermazione →';
   next.hidden=false;
   next.focus({preventScroll:true});
 }
 function endGame(){
+  if(game.answeredCount<1)return;
   document.getElementById('gamePlay').hidden=true;
   var end=document.getElementById('gameEnd');
   end.hidden=false;
   var lvl=levelFor(game.score);
   document.getElementById('finalScore').textContent=game.score;
+  document.getElementById('finalStats').textContent=game.answeredCount+' risposte date · precisione '+accuracy()+'% · serie migliore: '+game.bestStreak+' di fila.';
   document.getElementById('finalLevel').textContent=lvl.name;
   document.getElementById('finalMsg').textContent=lvl.msg;
   document.getElementById('saveScoreForm').hidden=false;
   document.getElementById('savedMsg').hidden=true;
   document.getElementById('saveScoreBtn').disabled=false;
   document.getElementById('shareMsg').hidden=true;
-  document.getElementById('sharePreview').textContent='“Ho fatto '+game.score+' su 10 a Vero o falso? Riesci a battermi?” — condividilo e vediamo chi vince: le domande cambiano a ogni partita, quindi niente risposte imparate a memoria.';
+  document.getElementById('sharePreview').textContent='“Ho fatto '+game.score+' punti a Vero o falso? ('+accuracy()+'% di precisione). Riesci a battermi?” — condividilo e vediamo chi vince: le domande sono tutte mescolate e la partita è libera.';
   end.querySelector('.final-score').setAttribute('tabindex','-1');
   end.querySelector('.final-score').focus({preventScroll:true});
 }
@@ -917,9 +944,10 @@ function renderLeaderboard(highlightId){
     var pos=document.createElement('span');pos.className='pos';pos.textContent=i+1;
     var who=document.createElement('span');who.className='who';
     var b=document.createElement('b');b.textContent=e.name;
-    var lvl=document.createElement('span');lvl.textContent=levelFor(e.score).name;
+    var lvl=document.createElement('span');
+    lvl.textContent=levelFor(e.score).name+(e.answered?' · '+e.answered+' risposte · '+(e.accuracy||0)+'%':'');
     who.appendChild(b);who.appendChild(lvl);
-    var pts=document.createElement('span');pts.className='pts';pts.textContent=e.score+'/10';
+    var pts=document.createElement('span');pts.className='pts';pts.textContent=e.score+' pt';
     li.appendChild(pos);li.appendChild(who);li.appendChild(pts);
     list.appendChild(li);
   });
@@ -928,39 +956,58 @@ document.getElementById('gameStartBtn').addEventListener('click',startGame);
 document.getElementById('playAgainBtn').addEventListener('click',startGame);
 document.getElementById('btnVero').addEventListener('click',function(){answer(true);});
 document.getElementById('btnFalso').addEventListener('click',function(){answer(false);});
-document.getElementById('gameNextBtn').addEventListener('click',function(){
-  if(game.index<9){game.index++;showQuestion();}
-  else{endGame();}
-});
+document.getElementById('gameNextBtn').addEventListener('click',showQuestion);
+document.getElementById('gameEndBtn').addEventListener('click',endGame);
 document.getElementById('saveScoreForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   if(game.saved)return;
   game.saved=true;
-  var name=document.getElementById('playerName').value.trim()||'Giocatore misterioso';
-  var entry={id:Date.now()+Math.random(),name:name,score:game.score,when:Date.now()};
-  var ranked=sortLeaderboard(leaderboard.concat([entry]));
-  var position=ranked.indexOf(entry)+1;
-  leaderboard=ranked.slice(0,LEADERBOARD_MAX);
-  renderLeaderboard(entry.id);
+  var name=(document.getElementById('playerName').value.trim()||'Giocatore misterioso').slice(0,24);
+  var entry={id:Date.now()+Math.random(),name:name,score:game.score,answered:game.answeredCount,
+             accuracy:accuracy(),bestStreak:game.bestStreak,when:Date.now()};
   var msg=document.getElementById('savedMsg');
-  if(position===1){
-    msg.textContent='Sei in testa alla classifica, '+name+'! 🏆 Ora tocca a qualcun altro provare a scalzarti.';
-  }else if(position<=LEADERBOARD_MAX){
-    msg.textContent='Fatto, '+name+': sei in posizione '+position+' su '+leaderboard.length+' in questa classifica.';
-  }else{
-    msg.textContent='Fatto, '+name+': con '+game.score+'/10 questa volta resti fuori dai primi '+LEADERBOARD_MAX+'. Rigioca per entrare in classifica!';
+  function done(position,total,global){
+    if(position===1){
+      msg.textContent='Sei in testa alla classifica'+(global?' generale':'')+', '+name+'! 🏆 Ora tocca a qualcun altro provare a scalzarti.';
+    }else if(position<=LEADERBOARD_MAX){
+      msg.textContent='Fatto, '+name+': sei in posizione '+position+' su '+total+' in classifica'+(global?' generale':' su questo dispositivo')+'.';
+    }else{
+      msg.textContent='Fatto, '+name+': con '+game.score+' punti questa volta resti fuori dai primi '+LEADERBOARD_MAX+'. Rigioca e accumula di più!';
+    }
+    msg.hidden=false;
+    document.getElementById('saveScoreForm').hidden=true;
   }
-  msg.hidden=false;
-  document.getElementById('saveScoreForm').hidden=true;
+  if(backendReady()){
+    document.getElementById('saveScoreBtn').disabled=true;
+    pushGlobalScore(entry).then(function(){
+      fetchGlobalLeaderboard();
+      setTimeout(function(){
+        var ranked=sortLeaderboard(leaderboard);
+        var pos=ranked.findIndex(function(e){return e.name===entry.name&&e.score===entry.score&&e.answered===entry.answered;})+1;
+        done(pos||LEADERBOARD_MAX+1,Math.max(ranked.length,pos),true);
+      },600);
+    }).catch(function(){
+      var ranked=sortLeaderboard(loadLocalLeaderboard().concat([entry]));
+      leaderboard=ranked.slice(0,LEADERBOARD_MAX);saveLocalLeaderboard();renderLeaderboard(entry.id);
+      setBoardStatus('Classifica generale non raggiungibile ora: punteggio salvato su questo dispositivo.');
+      done(ranked.indexOf(entry)+1,leaderboard.length,false);
+    });
+  }else{
+    var ranked2=sortLeaderboard(loadLocalLeaderboard().concat([entry]));
+    leaderboard=ranked2.slice(0,LEADERBOARD_MAX);
+    saveLocalLeaderboard();
+    renderLeaderboard(entry.id);
+    done(ranked2.indexOf(entry)+1,leaderboard.length,false);
+  }
 });
 renderLeaderboard(null);
-refreshDailyBanner();
+fetchGlobalLeaderboard();
 
 /* Condividi punteggio e sfida un amico: Web Share se disponibile,
    altrimenti copia negli appunti. Il link è quello pubblico del sito. */
-var SITE_URL='https://muse.ai/s/5-cose-che-non-sai-xuk79pzxixqh3xy/gs7JGsEaTu864XI5M2X1Itv4lrh4YvNnJ6KWevttSsU';
+var SITE_URL='https://5cosechenonsai.github.io/';
 function shareText(){
-  return 'Ho fatto '+game.score+' su 10 a “Vero o falso?” di 5 cose che non sai ('+levelFor(game.score).name+'). Riesci a battermi?';
+  return 'Ho fatto '+game.score+' punti a “Vero o falso?” di 5 cose che non sai ('+levelFor(game.score).name+', '+accuracy()+'% di precisione). Riesci a battermi?';
 }
 function copyShareText(done){
   var full=shareText()+' Gioca anche tu: '+SITE_URL;
