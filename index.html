@@ -63,6 +63,36 @@ a{color:inherit}
 .stat b{font-family:"Fredoka";font-size:1.7rem;display:block;line-height:1}
 .stat span{font-size:.88rem;color:var(--muted);font-weight:700}
 
+
+/* ORBIT MENU — 5 puntini LED che ruotano e si allineano */
+.orbit-menu{position:relative;margin:6px 0 24px;padding:22px 22px 18px;border-radius:24px;color:#FFF6E5;background:radial-gradient(520px 300px at 18% 0%,rgba(79,168,201,.34),transparent 62%),radial-gradient(460px 280px at 92% 110%,rgba(226,114,91,.28),transparent 60%),linear-gradient(145deg,#16223F,#1E2A4A 58%,#26355E);border:2px solid rgba(255,197,61,.55);box-shadow:0 18px 42px rgba(30,42,74,.28),inset 0 0 0 1px rgba(255,246,229,.08),0 0 26px rgba(255,197,61,.14);overflow:hidden}
+.orbit-menu::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,246,229,.16) 1px,transparent 1.4px);background-size:22px 22px;opacity:.35;pointer-events:none}
+.orbit-menu::after{content:"";position:absolute;left:46px;top:58px;bottom:48px;width:2px;border-radius:2px;background:linear-gradient(#FFC53D,#4FA8C9,#E2725B);box-shadow:0 0 12px rgba(255,197,61,.75);transform-origin:top;transform:scaleY(0);opacity:0;pointer-events:none}
+.orbit-menu.is-aligned::after{animation:orbit-line 1s .15s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes orbit-line{to{transform:scaleY(1);opacity:.75}}
+.orbit-kicker{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:#FFC53D}
+.orbit-kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,197,61,.65),transparent)}
+.orbit-list{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.orbit-item{margin:0}
+.orbit-link{position:relative;display:flex;align-items:center;gap:16px;min-height:54px;padding:9px 14px 9px 8px;border-radius:16px;text-decoration:none;color:#FFF6E5;border:1px solid transparent;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.orbit-link:hover,.orbit-link:focus-visible{background:rgba(255,246,229,.08);border-color:rgba(255,197,61,.45);transform:translateX(4px)}
+.orbit-slot{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px dashed rgba(255,246,229,.28);background:rgba(255,246,229,.05)}
+.orbit-num{font-family:"Fredoka",sans-serif;font-weight:700;font-size:.82rem;color:rgba(255,246,229,.62);letter-spacing:.08em}
+.orbit-label{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.02rem,2.6vw,1.38rem);line-height:1.12;letter-spacing:.015em;text-transform:uppercase}
+.orbit-label .orbit-soft{text-transform:none;color:#FFC53D}
+.orbit-arrow{margin-left:auto;font-family:"Fredoka",sans-serif;font-size:1.25rem;color:#FFC53D;opacity:.85;transition:transform .25s ease}
+.orbit-link:hover .orbit-arrow,.orbit-link:focus-visible .orbit-arrow{transform:translateX(4px)}
+.orbit-dot{position:absolute;z-index:3;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px color-mix(in srgb,var(--dot) 24%,transparent),0 0 18px var(--dot),0 0 34px color-mix(in srgb,var(--dot) 65%,transparent);pointer-events:none;opacity:0;will-change:left,top,transform}
+.orbit-dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(255,255,255,.88)}
+.orbit-menu.is-animating .orbit-dot,.orbit-menu.is-aligned .orbit-dot{opacity:1}
+.orbit-menu.is-animating .orbit-label,.orbit-menu.is-animating .orbit-num,.orbit-menu.is-animating .orbit-arrow{opacity:0;transform:translateX(16px)}
+.orbit-menu.is-aligned .orbit-label,.orbit-menu.is-aligned .orbit-num,.orbit-menu.is-aligned .orbit-arrow{animation:orbit-reveal .65s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.11s)}
+@keyframes orbit-reveal{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.orbit-menu.is-aligned .orbit-dot{animation:orbit-pulse 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
+@keyframes orbit-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@media(max-width:640px){.orbit-menu{padding:18px 14px 14px;border-radius:20px}.orbit-menu::after{left:36px;top:54px;bottom:44px}.orbit-link{gap:11px;min-height:52px;padding-right:10px}.orbit-slot{width:30px;height:30px}.orbit-num{display:none}.orbit-label{font-size:clamp(.96rem,4.6vw,1.16rem)}}
+@media (prefers-reduced-motion:reduce){.orbit-menu::after{transform:scaleY(1);opacity:.75;animation:none}.orbit-menu .orbit-label,.orbit-menu .orbit-num,.orbit-menu .orbit-arrow{opacity:1;transform:none;animation:none}.orbit-dot{animation:none}.orbit-link,.orbit-arrow{transition:none}}
+
 /* SPONSOR SLOT */
 .sponsor-slot{border:2.5px dashed var(--terra);background:color-mix(in srgb,var(--terra) 7%, var(--surface));border-radius:20px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0}
 .sponsor-slot .tag{background:var(--terra);color:#fff;font-weight:900;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
@@ -331,12 +361,29 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
           <span class="pill"><span class="dot"></span> 7 serie quotidiane · @5cosechenonsa1</span>
           <h1>5 cose che <em>non sai</em>,<br/>ogni giorno, in 7 serie.</h1>
           <p class="hero-sub">Città e luoghi, business, cibo, argomenti in tendenza, ipotesi assurde in vero 3D e storie horror: ogni puntata racconta 5 curiosità vere e sorprendenti. Tredici pubblicazioni al giorno su TikTok e Instagram, con la stessa voglia di farti dire: “questa non la sapevo!”.</p>
+
+          <nav class="orbit-menu" id="orbitMenu" aria-label="Menu principale animato">
+            <p class="orbit-kicker">Scegli da dove iniziare</p>
+            <ol class="orbit-list">
+              <li class="orbit-item" style="--i:0"><a class="orbit-link" href="#serie"><span class="orbit-slot" aria-hidden="true"></span><span class="orbit-num" aria-hidden="true">01</span><span class="orbit-label">5 cose che non sai <span class="orbit-soft">(7 serie)</span></span><span class="orbit-arrow" aria-hidden="true">→</span></a></li>
+              <li class="orbit-item" style="--i:1"><a class="orbit-link" href="#gioco"><span class="orbit-slot" aria-hidden="true"></span><span class="orbit-num" aria-hidden="true">02</span><span class="orbit-label">Gioco gratis con classifica</span><span class="orbit-arrow" aria-hidden="true">→</span></a></li>
+              <li class="orbit-item" style="--i:2"><a class="orbit-link" href="#curiosita-in-famiglia"><span class="orbit-slot" aria-hidden="true"></span><span class="orbit-num" aria-hidden="true">03</span><span class="orbit-label">Curiosità in famiglia</span><span class="orbit-arrow" aria-hidden="true">→</span></a></li>
+              <li class="orbit-item" style="--i:3"><a class="orbit-link" href="#oggi"><span class="orbit-slot" aria-hidden="true"></span><span class="orbit-num" aria-hidden="true">04</span><span class="orbit-label">Prossime uscite</span><span class="orbit-arrow" aria-hidden="true">→</span></a></li>
+              <li class="orbit-item" style="--i:4"><a class="orbit-link" href="#contatti"><span class="orbit-slot" aria-hidden="true"></span><span class="orbit-num" aria-hidden="true">05</span><span class="orbit-label">Contatti</span><span class="orbit-arrow" aria-hidden="true">→</span></a></li>
+            </ol>
+            <span class="orbit-dot" style="--dot:#FFC53D;--i:0" aria-hidden="true"></span>
+            <span class="orbit-dot" style="--dot:#4FA8C9;--i:1" aria-hidden="true"></span>
+            <span class="orbit-dot" style="--dot:#E2725B;--i:2" aria-hidden="true"></span>
+            <span class="orbit-dot" style="--dot:#7ED6A5;--i:3" aria-hidden="true"></span>
+            <span class="orbit-dot" style="--dot:#C792EA;--i:4" aria-hidden="true"></span>
+          </nav>
+          <script>if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('orbitMenu').classList.add('is-animating');}</script>
           <div class="hero-cta">
             <a class="btn btn-yellow" href="#oggi">Vedi l'anteprima di domani ↓</a>
-            <a class="btn btn-ghost" href="#serie">Scopri le 6 serie</a>
+            <a class="btn btn-ghost" href="#serie">Scopri le 7 serie</a>
           </div>
           <div class="stats" aria-label="La serie in numeri">
-            <div class="stat"><b>6</b><span>serie ogni giorno</span></div>
+            <div class="stat"><b>7</b><span>serie ogni giorno</span></div>
             <div class="stat"><b>13</b><span>pubblicazioni al giorno</span></div>
             <div class="stat"><b>5</b><span>fatti per ogni episodio</span></div>
             <div class="stat"><b>08:30–22:00</b><span>foto e video, ogni giorno</span></div>
@@ -1096,6 +1143,53 @@ if(copyNotifyBtn){
     }else{fallback();}
   });
 }
+
+/* Menu orbitale: 5 puntini ruotano, poi si allineano accanto alle voci */
+(function(){
+  var menu=document.getElementById('orbitMenu');
+  if(!menu)return;
+  var dots=[].slice.call(menu.querySelectorAll('.orbit-dot'));
+  var slots=[].slice.call(menu.querySelectorAll('.orbit-slot'));
+  if(dots.length!==5||slots.length!==5)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function targets(){
+    var box=menu.getBoundingClientRect();
+    return slots.map(function(slot){
+      var r=slot.getBoundingClientRect();
+      return {x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2};
+    });
+  }
+  function place(list){list.forEach(function(pt,i){dots[i].style.left=pt.x+'px';dots[i].style.top=pt.y+'px';});}
+  function finish(){place(targets());menu.classList.remove('is-animating');menu.classList.add('is-aligned');}
+  if(reduce){finish();window.addEventListener('resize',function(){place(targets());});return;}
+  menu.classList.add('is-animating');
+  var start=null,orbitMs=1650,alignMs=1150;
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function frame(now){
+    if(start===null)start=now;
+    var t=now-start,box=menu.getBoundingClientRect(),end=targets();
+    var cx=Math.min(box.width*.5,340),cy=box.height*.46;
+    var radius=Math.max(54,Math.min(96,box.width*.19,box.height*.27));
+    var pts=dots.map(function(_,i){
+      var angle=(-90+i*72)+(Math.min(t,orbitMs)/orbitMs)*540;
+      var rad=angle*Math.PI/180;
+      var orbit={x:cx+Math.cos(rad)*radius,y:cy+Math.sin(rad)*radius*.82};
+      if(t<=orbitMs)return orbit;
+      var local=Math.max(0,Math.min(1,(t-orbitMs-i*90)/alignMs));
+      var k=ease(local);
+      return {x:orbit.x+(end[i].x-orbit.x)*k,y:orbit.y+(end[i].y-orbit.y)*k};
+    });
+    place(pts);
+    if(t<orbitMs+alignMs+450){requestAnimationFrame(frame);}
+    else{finish();}
+  }
+  requestAnimationFrame(frame);
+  var resizeTimer;
+  window.addEventListener('resize',function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){if(menu.classList.contains('is-aligned'))place(targets());},120);
+  });
+})();
 </script>
 </body>
 </html>
