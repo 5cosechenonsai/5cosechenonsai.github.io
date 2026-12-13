@@ -617,10 +617,10 @@ footer{padding:30px 0 10px;border-top:2px solid var(--line);margin-top:10px}
             <li><span>Turista distratto</span><span class="range">0–9</span></li>
           </ul>
           <h4>Migliori punteggi</h4>
-          <p class="board-note" id="boardStatus">Classifica su questo dispositivo — classifica generale in arrivo.</p>
+          <p class="board-note" id="boardStatus">🌍 Classifica generale online: uguale per tutti i visitatori.</p>
           <p class="leader-empty" id="leaderEmpty">Ancora nessuno in classifica: la prima partita è la tua occasione per partire in testa.</p>
           <ol class="leader-list" id="leaderList"></ol>
-          <p class="board-note">Per ora i punteggi si salvano su questo dispositivo e restano anche se ricarichi la pagina. La classifica generale condivisa, uguale per tutti i visitatori, arriva appena colleghiamo il database gratuito: da quel momento nome e punteggio salvati saranno visibili a tutti. Nessun premio in palio, solo gloria e primo posto.</p>
+          <p class="board-note">La classifica generale è online e uguale per tutti i visitatori: nome e punteggio salvati sono visibili a tutti. Se il database non è raggiungibile, il punteggio resta salvato su questo dispositivo. Nessun premio in palio, solo gloria e primo posto.</p>
         </aside>
       </div>
     </div>
@@ -893,25 +893,11 @@ var DAILY_CITIES=[
 var OK_PHRASES=["Esatto!","Proprio così!","Colpo sicuro!","Questa la sapevi!","Giusto in pieno!","Bella, senza esitazioni!"];
 var KO_PHRASES=["Eh no, questa era una trappola.","Quasi! Ma non è così.","Qui ti ha fregato.","No — ed è proprio il bello:","Sbagliato, ma da ora lo sai:","Questa era inventata di sana pianta."];
 var game={deck:[],current:null,score:0,answeredCount:0,streak:0,bestStreak:0,answered:false,saved:false,lastTopic:-1};
-/* CLASSIFICA — locale persistente ora, generale condivisa appena collegato il backend.
-   Per attivare la classifica reale (gratis, stasera con Andrea):
-   1) Creare account gratuito su supabase.com e un nuovo progetto.
-   2) SQL Editor: creare tabella public.leaderboard
-      (id bigint generated always as identity primary key,
-       name text not null check (char_length(name) between 1 and 24),
-       score int not null check (score>=0),
-       answered int not null check (answered>=1 and score<=answered),
-       accuracy int not null check (accuracy between 0 and 100),
-       best_streak int not null default 0 check (best_streak>=0),
-       created_at timestamptz not null default now());
-      alter table public.leaderboard enable row level security;
-      create policy "lettura pubblica" on public.leaderboard for select using (true);
-      create policy "inserimento pubblico controllato" on public.leaderboard for insert with check (char_length(name) between 1 and 24 and score>=0 and answered>=1 and score<=answered and accuracy between 0 and 100);
-      (Nessuna policy update/delete: nessuno può modificare o cancellare punteggi altrui.)
-   3) Settings > API: copiare Project URL e anon public key qui sotto.
-      La anon key è pubblica per design: la protezione è nelle policy RLS qui sopra.
-   4) Ripubblicare il sito: l'etichetta diventa "Classifica generale online". */
-var LEADERBOARD_BACKEND={provider:'supabase',url:'',anonKey:'',table:'leaderboard'};
+/* CLASSIFICA GENERALE ONLINE — Supabase.
+   La publishable key è pubblica per design: grants minimi e Row Level Security
+   consentono solo lettura e inserimento controllato, nessuna modifica/cancellazione pubblica.
+   Se il backend non risponde, il sito mostra e usa la classifica locale del dispositivo. */
+var LEADERBOARD_BACKEND={provider:'supabase',url:'https://wjnihnrdsatnezseqwwb.supabase.co',anonKey:'sb_publishable_jzOJeOPBPxmzo56crYES_g_wKOgds3J',table:'leaderboard'};
 var LEADERBOARD_MAX=10;
 var LOCAL_KEY='5cose-vero-falso-classifica-v2';
 function backendReady(){return !!(LEADERBOARD_BACKEND.url&&LEADERBOARD_BACKEND.anonKey);}
@@ -928,12 +914,13 @@ function saveLocalLeaderboard(){
 var leaderboard=loadLocalLeaderboard();
 function setBoardStatus(text){var el=document.getElementById('boardStatus');if(el)el.textContent=text;}
 function backendHeaders(extra){
-  var h={'apikey':LEADERBOARD_BACKEND.anonKey,'Authorization':'Bearer '+LEADERBOARD_BACKEND.anonKey};
+  var h={'apikey':LEADERBOARD_BACKEND.anonKey};
+  if(LEADERBOARD_BACKEND.anonKey.indexOf('sb_publishable_')!==0)h.Authorization='Bearer '+LEADERBOARD_BACKEND.anonKey;
   if(extra)for(var k in extra)h[k]=extra[k];
   return h;
 }
 function fetchGlobalLeaderboard(){
-  if(!backendReady()){setBoardStatus('Classifica su questo dispositivo — classifica generale in arrivo.');return;}
+  if(!backendReady()){setBoardStatus('Classifica su questo dispositivo.');return;}
   var url=LEADERBOARD_BACKEND.url.replace(/\/$/,'')+'/rest/v1/'+LEADERBOARD_BACKEND.table+
     '?select=name,score,answered,accuracy,best_streak,created_at&order=score.desc,accuracy.desc,created_at.asc&limit='+LEADERBOARD_MAX;
   fetch(url,{headers:backendHeaders()}).then(function(r){
