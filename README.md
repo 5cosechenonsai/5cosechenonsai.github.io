@@ -1,5 +1,5 @@
-# 5 cose che non sai
+# DEMO ● REC
 
-Sito ufficiale della serie «5 cose che non sai».
+Sito ufficiale DEMO: storie di rap italiano, quiz "Vero o falso? Rap italiano" e classifica locale.
 
-© 2026 Andrea / 5 cose che non sai. Testi e immagini di Andrea / 5 cose che non sai, tutti i diritti riservati. Non è consentito copiare, ripubblicare o riutilizzare testi, immagini e contenuti di questo repository senza autorizzazione scritta.
+© 2026 Andrea / DEMO. Testi e immagini di Andrea / DEMO, tutti i diritti riservati. Non è consentito copiare, ripubblicare o riutilizzare testi, immagini e contenuti di questo repository senza autorizzazione scritta.
