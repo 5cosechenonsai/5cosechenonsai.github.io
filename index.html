@@ -28,14 +28,41 @@ section{padding:58px 0}.section-head{max-width:760px;margin-bottom:28px}.section
 .final-score{font-size:5rem;font-weight:950;color:var(--red);line-height:1}input{width:min(100%,360px);padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:#0c0c0c;color:#fff;font:inherit}.save-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .board{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}.board li{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.board .pos{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--red);font-weight:950}.board small{display:block;color:var(--muted)}.board .pts{font-weight:950;color:var(--red);font-size:1.2rem}.note{color:var(--muted)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:26px}.contact-card p{color:var(--muted)}.email{font-size:clamp(1rem,3vw,1.35rem);font-weight:900;word-break:break-all}
+
+.contact-form{display:grid;gap:14px;margin-top:18px}.contact-form label{font-weight:850}.contact-form input,.contact-form textarea{width:100%;margin-top:7px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#0c0c0c;color:#fff;font:inherit}.contact-form textarea{min-height:150px;resize:vertical}.privacy-note{font-size:.94rem;color:var(--muted);background:#101010;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.form-status{font-weight:800;color:#ffb3b3}
 footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 [hidden]{display:none!important}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.story-grid{grid-template-columns:repeat(2,1fr)}.method{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.nav-links{display:none}.story-grid,.contact-grid,.answers{grid-template-columns:1fr}.method{grid-template-columns:1fr}.statement{min-height:0}.hero{padding-top:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}.btn:hover{transform:none}}
+
+/* DEMO intro: camera enters the red O */
+body.intro-lock{overflow:hidden}
+.demo-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;animation:demo-intro-bg 2.25s ease-in forwards}
+.demo-intro-stage{text-align:center;will-change:transform,opacity,filter;transform-origin:87.5% 36%;animation:demo-intro-camera 2.25s cubic-bezier(.7,0,.2,1) forwards}
+.demo-intro-word{display:flex;justify-content:center;font-family:Arial Black,Inter,system-ui,sans-serif;font-size:clamp(4.2rem,18vw,11rem);font-weight:950;line-height:.9;letter-spacing:-.04em;color:#fff;text-transform:uppercase}
+.demo-intro-word span{display:block;width:.78em;text-align:center}
+.demo-intro-word .demo-intro-o{color:transparent;-webkit-text-stroke:.075em var(--red);text-shadow:0 0 34px rgba(255,32,32,.75);animation:demo-intro-o 2.25s ease-in-out forwards}
+.demo-intro-rec{display:inline-flex;align-items:center;gap:.55em;margin-top:1.4rem;padding:.55em 1.1em;border:2px solid #3a3a3a;border-radius:999px;color:#fff;font-weight:950;letter-spacing:.28em;animation:demo-intro-rec 2.25s ease-in-out forwards}
+.demo-intro-rec i{width:.72em;height:.72em;border-radius:50%;background:var(--red);box-shadow:0 0 22px var(--red)}
+.demo-intro-skip{position:absolute;right:20px;bottom:20px;border:1px solid #444;border-radius:999px;background:rgba(20,20,20,.82);color:#fff;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+.demo-intro-skip:hover{border-color:var(--red)}
+@keyframes demo-intro-camera{0%{transform:scale(.78);opacity:0;filter:blur(8px)}18%{transform:scale(1);opacity:1;filter:blur(0)}48%{transform:scale(1.04);opacity:1}82%{transform:scale(16);opacity:1;filter:blur(1px)}100%{transform:scale(34);opacity:0;filter:blur(10px)}}
+@keyframes demo-intro-bg{0%,58%{background:#000}100%{background:transparent;visibility:hidden}}
+@keyframes demo-intro-o{0%,30%{filter:brightness(.75)}42%,58%{filter:brightness(1.65)}100%{filter:brightness(2)}}
+@keyframes demo-intro-rec{0%,28%{opacity:.35;border-color:#333;box-shadow:none}45%,62%{opacity:1;border-color:var(--red);box-shadow:0 0 34px rgba(255,32,32,.55)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.demo-intro{display:none}body.intro-lock{overflow:auto}}
 </style>
 </head>
-<body>
+<body class="intro-lock">
+<div class="demo-intro" id="demoIntro">
+  <div class="demo-intro-stage" aria-hidden="true">
+    <div class="demo-intro-word"><span>D</span><span>E</span><span>M</span><span class="demo-intro-o">O</span></div>
+    <div class="demo-intro-rec"><i></i>REC</div>
+  </div>
+  <button class="demo-intro-skip" id="demoIntroSkip" type="button">Salta intro</button>
+</div>
+<noscript><style>.demo-intro{display:none}body.intro-lock{overflow:auto}</style></noscript>
 <header><div class="wrap nav">
 <a class="brand" href="#top" aria-label="DEMO, torna all'inizio"><img src="data:image/webp;base64,UklGRo4FAABXRUJQVlA4IIIFAAAQIgCdASqAAIAAPmEwk0ckIyGhIpmbYIAMCWMA1tgIrrvKBieublm+AHqA2zXmA/Xn9bvfV9C/oAf1X+m9YB6AHlpfuB8Hv7U/uN7Rmaef0/rLfir12Poj17yhf4L8mPyM539rD+3/LdxxuRPuM5iPlm9DD+zcddQA/k/9Q/0v26fKL/ledT6p/Xn4DP5X/Yf+XwABRIfEPiHxD4hy8ihDPOgtKxP/pH+PT7wbGYx9zwa/NetirzhoIfE5G6M5ZNSg4QlZnCqBJZjY53S45OXHRCCcgYL3bRIQd+TNaT8g9Rl/qoBfw7NUB4EnMQ3wTM+qex9svfmC7U/0IZzZ6d93YpRSjWp4tuFjbYfNgh5ygWWdQ6H9D+hmAAD+/N6BzYAAASAEaqJQhilnotPl6tNdTXoaM5WvKajuh4wIljhhBcl75ypHl2lF3XuRjAtywyZt9uVNPKpXY9jIeT75c+qO9CaMJVYuwFuV3NAsfGpUBd32R18QCK3SpxbfjqjGTYN16e0qm0060WxX9HXyov//Pf53/hcW23lVQ4wnk/Qoiwdrva5VztlR2Y6qjS79NwRM5hgPNtL6d848u5fnwc3yiAU1eBtt6xpWdPkDX/vGnHYDxzOT0FuUiPaRjRpJu6gZ9uwVqAzJMwBMVxGk4QluX0FDifnHcuMyGRAJ3O6u3E1gBGstYGIyVHDVrYfiJffkaRc8Yb/FVnktgehHfw22i8iefZH/Ek8QkeeBRExtq8YG5fiPrjA4jqpmd14//xLPJqfHjjhnRDQ6y8PxzYeb/YkQk2pv/aMrvXnd7retpCEmslo59L9HxCdLaXArD0hsTyp2cj25/WGKdsP9mX9yqcZjcUehbQTGHm5agVc1zVYHLQ1NzXcUCVXVBMPgFvVXexTkzy6Nu0RNrtvLAGw+l5qYtMLPo7TP2p9v6LNtSq8eWaW8JDYm/IfP2PQxMWvjxlapXB7d07M6OHy57+lDz/g9/7cqS06Zu7lmZ3BEjK0Ow8F5tIZ2+yQ4f+oZVCHzntT/tmadLo5FUG3v47Rmm9etMptKiXGWGQKmZBKAOQ8OOGwOGhpRa/LKoz8Gvp4ipKmyxvYjGooyCSnmGqGvDNVXM92m4rOam62/JJf7pwwjvFNGj8ibG+GMGhfyU3M2ATmqB+jX/CHnNvDlvUaVtiZ6qD+tKuUdO6WJnC/qBt28Z+PvcrdYNWEYffjX/Bl6TXo4eY3tmfrF0TTLbQb/+CN29k1XHfdzFFhJj0MMQPDG4T71up8QpJvBUrAsAvuWYP6QzZDBBom82zg/ma1BgqyBHJBZQ/Q5yyJpf7kaWW/sJYMFSMal/BWcS6Gs315tcFQ+QdD2aRbebWKfjI7s1WZXO4/9CPJOHA4jsl63/yPrwiYDgBV3ccaqALOrBsdyYdJJalgoFWs/qPk6M4+jUtUIrA6r+JZsscfogy/DqcCLVwyZjHOq6otlly5uTanD8dOPw3eek1GJeys2G26saMcLtDRI+HCosW65k26RQGs+/D3q/WzSyudZZYVXshTCH7YAjeNbdmets/hysrSHjP0DGBfFBkgbb7cX0BldFl/BKFv4ZfzBR/vVGoEUT6N5UcL9D0wRW/jfXIWEUB5dzMtHFDBM549s04gP4XAPsH2BVuXdiv/4POPoffGV8QjP9z1Y4M7svZn+ZHo9xhynXktyKLDbZXK9nzU/VqtdN0/ZBxk6Khg52SrnJ4cxyny+z/k51qm9vxook30015LHnR9fxooIp+5a+VGvmjnN9UO1d7onvmjN4/rXc8TRwpKMKzzx9iKWNVJD1f5c81wE9nfJB3+ou6WQRjeKjkp2K1aBcbzQhnseICCWpfo12MvhrLXufUZWeWIIJMAAAAAAAAA=" alt="">DEMO <span>● REC</span></a>
 <nav class="nav-links" aria-label="Sezioni"><a href="#storie">Storie</a><a href="#quiz">Quiz rap</a><a href="#classifica">Classifica</a><a href="#contatti">Contatti</a></nav>
@@ -93,13 +120,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted)}.
 </div></section>
 
 <section id="contatti"><div class="wrap">
-<div class="section-head"><h2>Scrivici</h2><p>Proposte, correzioni, storie da raccontare o collaborazioni: la casella resta quella del progetto, ora dedicata a DEMO.</p></div>
+<div class="section-head"><h2>Scrivici</h2><p>Proposte, correzioni, storie da raccontare o collaborazioni: compila il modulo e invia il messaggio a DEMO.</p></div>
 <div class="contact-grid">
-<article class="contact-card"><h3>✉️ Email</h3><p class="email">cosechenonsaisocial@gmail.com</p><p>Per proposte editoriali e collaborazioni usa oggetto: <strong>DEMO — proposta</strong>.</p><a class="btn primary" href="mailto:cosechenonsaisocial@gmail.com?subject=DEMO%20%E2%80%94%20proposta">Scrivi a DEMO</a></article>
-<article class="contact-card"><h3>Social in transizione</h3><p>Gli account esistenti diventano DEMO. Finché l'handle non cambia, li trovi ancora come <strong>@5cosechenonsa1</strong>.</p><div class="cta"><a class="btn" href="https://www.tiktok.com/@5cosechenonsa1" target="_blank" rel="noopener">TikTok ↗</a><a class="btn" href="https://www.instagram.com/5cosechenonsa1/" target="_blank" rel="noopener">Instagram ↗</a></div></article>
+<article class="contact-card"><h3>✉️ Modulo di contatto</h3>
+<form class="contact-form" id="contactForm">
+<div><label for="contactName">Nome</label><input id="contactName" name="nome" autocomplete="name" maxlength="80" required placeholder="Il tuo nome"></div>
+<div><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="nome@esempio.it"></div>
+<div><label for="contactMessage">Messaggio</label><textarea id="contactMessage" name="messaggio" maxlength="3000" required placeholder="Scrivi qui la tua proposta o la storia da raccontare…"></textarea></div>
+<p class="privacy-note"><strong>Privacy:</strong> nome, email e messaggio servono solo per leggere e rispondere alla tua richiesta. Il sito non li salva e non usa servizi di moduli esterni: premendo il pulsante si apre la tua app email con il messaggio già compilato, e sei tu a confermare l'invio. Non inserire dati sensibili non necessari.</p>
+<button class="btn primary" type="submit">Prepara e invia email</button>
+<p class="form-status" id="contactStatus" role="status" aria-live="polite" hidden></p>
+</form></article>
+<article class="contact-card"><h3>Social in transizione</h3><p>Gli account esistenti diventano DEMO. Finché l'handle non cambia, li trovi ancora come <strong>@5cosechenonsa1</strong>.</p><div class="cta"><a class="btn" href="https://www.tiktok.com/@5cosechenonsa1" target="_blank" rel="noopener">TikTok ↗</a><a class="btn" href="https://www.instagram.com/5cosechenonsa1/" target="_blank" rel="noopener">Instagram ↗</a></div><p>Per proposte editoriali e collaborazioni usa il modulo: arriverà già con oggetto <strong>DEMO — proposta</strong>.</p></article>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><div><strong>DEMO ● REC</strong><br>Storie di rap italiano, con numeri e domande divisive.</div><div>Email: <a href="mailto:cosechenonsaisocial@gmail.com">cosechenonsaisocial@gmail.com</a><br>Pagina aggiornata al 19 dicembre 2026.</div></div></footer>
+<footer><div class="wrap foot"><div><strong>DEMO ● REC</strong><br>Storie di rap italiano, con numeri e domande divisive.</div><div>Pagina aggiornata al 20 dicembre 2026.</div></div></footer>
 <script>
 "use strict";
 var TOPICS=[
@@ -288,6 +323,44 @@ document.getElementById("gameEndBtn").addEventListener("click",endGame);
 document.getElementById("saveScoreForm").addEventListener("submit",function(ev){ev.preventDefault();if(game.saved)return;game.saved=true;var name=(document.getElementById("playerName").value.trim()||"Giocatore misterioso").slice(0,24);var entry={id:Date.now()+Math.random(),name:name,score:game.score,answered:game.answeredCount,accuracy:accuracy(),bestStreak:game.bestStreak,when:Date.now()};var ranked=sortLeaderboard(loadLeaderboard().concat([entry]));var pos=ranked.indexOf(entry)+1;saveLeaderboard(ranked.slice(0,LEADERBOARD_MAX));renderLeaderboard(entry.id);var msg=document.getElementById("savedMsg");msg.textContent=pos<=LEADERBOARD_MAX?("Fatto, "+name+": sei in posizione "+pos+" nella classifica su questo dispositivo."):("Fatto, "+name+": questa volta resti fuori dai primi "+LEADERBOARD_MAX+". Rigioca e accumula di più!");msg.hidden=false;document.getElementById("saveScoreForm").hidden=true;});
 document.getElementById("shareScoreBtn").addEventListener("click",function(){var text="Ho fatto "+game.score+" punti a Vero o falso? Rap italiano di DEMO ("+accuracy()+"% di precisione). Riesci a battermi? "+SITE_URL;var msg=document.getElementById("shareMsg");function show(t){msg.textContent=t;msg.hidden=false;}if(navigator.share){navigator.share({title:"Vero o falso? Rap italiano — DEMO",text:text,url:SITE_URL}).then(function(){show("Punteggio condiviso. Ora tocca a loro.");}).catch(function(){show("Condivisione annullata: il punteggio resta qui.");});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){show("Testo copiato: incollalo dove vuoi e sfida chi vuoi.");}).catch(function(){show(text);});}else{show(text);}});
 renderLeaderboard(null);
+</script>
+<script>
+(function(){
+  var intro=document.getElementById('demoIntro');
+  if(!intro)return;
+  var done=false;
+  function finish(){
+    if(done)return;done=true;
+    intro.remove();
+    document.body.classList.remove('intro-lock');
+    document.removeEventListener('keydown',onKey);
+  }
+  function onKey(e){if(e.key==='Escape')finish();}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  document.getElementById('demoIntroSkip').addEventListener('click',finish);
+  document.addEventListener('keydown',onKey);
+  window.setTimeout(finish,2280);
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('contactForm');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('contactName').value.trim();
+    var email=document.getElementById('contactEmail').value.trim();
+    var message=document.getElementById('contactMessage').value.trim();
+    var status=document.getElementById('contactStatus');
+    if(!name||!email||!message){status.hidden=false;status.textContent='Compila nome, email e messaggio.';return;}
+    var to=['cosechenonsai','social','@','gmail','.','com'].join('');
+    var subject='DEMO — proposta da '+name;
+    var body='Nome: '+name+'\nEmail: '+email+'\n\nMessaggio:\n'+message+'\n\n— Inviato dal modulo contatti DEMO';
+    status.hidden=false;
+    status.textContent='Apro la tua app email con il messaggio compilato: controllalo e premi Invia.';
+    window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+})();
 </script>
 </body>
 </html>
