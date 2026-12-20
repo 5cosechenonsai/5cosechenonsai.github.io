@@ -6,6 +6,7 @@
 <title>DEMO ● REC — Storie di rap italiano</title>
 <meta name="description" content="DEMO racconta il rap italiano con numeri, storie e domande divisive. Gioca a Vero o falso? Rap italiano e scala la classifica.">
 <meta name="theme-color" content="#080808">
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="icon" href="data:image/webp;base64,UklGRo4FAABXRUJQVlA4IIIFAAAQIgCdASqAAIAAPmEwk0ckIyGhIpmbYIAMCWMA1tgIrrvKBieublm+AHqA2zXmA/Xn9bvfV9C/oAf1X+m9YB6AHlpfuB8Hv7U/uN7Rmaef0/rLfir12Poj17yhf4L8mPyM539rD+3/LdxxuRPuM5iPlm9DD+zcddQA/k/9Q/0v26fKL/ledT6p/Xn4DP5X/Yf+XwABRIfEPiHxD4hy8ihDPOgtKxP/pH+PT7wbGYx9zwa/NetirzhoIfE5G6M5ZNSg4QlZnCqBJZjY53S45OXHRCCcgYL3bRIQd+TNaT8g9Rl/qoBfw7NUB4EnMQ3wTM+qex9svfmC7U/0IZzZ6d93YpRSjWp4tuFjbYfNgh5ygWWdQ6H9D+hmAAD+/N6BzYAAASAEaqJQhilnotPl6tNdTXoaM5WvKajuh4wIljhhBcl75ypHl2lF3XuRjAtywyZt9uVNPKpXY9jIeT75c+qO9CaMJVYuwFuV3NAsfGpUBd32R18QCK3SpxbfjqjGTYN16e0qm0060WxX9HXyov//Pf53/hcW23lVQ4wnk/Qoiwdrva5VztlR2Y6qjS79NwRM5hgPNtL6d848u5fnwc3yiAU1eBtt6xpWdPkDX/vGnHYDxzOT0FuUiPaRjRpJu6gZ9uwVqAzJMwBMVxGk4QluX0FDifnHcuMyGRAJ3O6u3E1gBGstYGIyVHDVrYfiJffkaRc8Yb/FVnktgehHfw22i8iefZH/Ek8QkeeBRExtq8YG5fiPrjA4jqpmd14//xLPJqfHjjhnRDQ6y8PxzYeb/YkQk2pv/aMrvXnd7retpCEmslo59L9HxCdLaXArD0hsTyp2cj25/WGKdsP9mX9yqcZjcUehbQTGHm5agVc1zVYHLQ1NzXcUCVXVBMPgFvVXexTkzy6Nu0RNrtvLAGw+l5qYtMLPo7TP2p9v6LNtSq8eWaW8JDYm/IfP2PQxMWvjxlapXB7d07M6OHy57+lDz/g9/7cqS06Zu7lmZ3BEjK0Ow8F5tIZ2+yQ4f+oZVCHzntT/tmadLo5FUG3v47Rmm9etMptKiXGWGQKmZBKAOQ8OOGwOGhpRa/LKoz8Gvp4ipKmyxvYjGooyCSnmGqGvDNVXM92m4rOam62/JJf7pwwjvFNGj8ibG+GMGhfyU3M2ATmqB+jX/CHnNvDlvUaVtiZ6qD+tKuUdO6WJnC/qBt28Z+PvcrdYNWEYffjX/Bl6TXo4eY3tmfrF0TTLbQb/+CN29k1XHfdzFFhJj0MMQPDG4T71up8QpJvBUrAsAvuWYP6QzZDBBom82zg/ma1BgqyBHJBZQ/Q5yyJpf7kaWW/sJYMFSMal/BWcS6Gs315tcFQ+QdD2aRbebWKfjI7s1WZXO4/9CPJOHA4jsl63/yPrwiYDgBV3ccaqALOrBsdyYdJJalgoFWs/qPk6M4+jUtUIrA6r+JZsscfogy/DqcCLVwyZjHOq6otlly5uTanD8dOPw3eek1GJeys2G26saMcLtDRI+HCosW65k26RQGs+/D3q/WzSyudZZYVXshTCH7YAjeNbdmets/hysrSHjP0DGBfFBkgbb7cX0BldFl/BKFv4ZfzBR/vVGoEUT6N5UcL9D0wRW/jfXIWEUB5dzMtHFDBM549s04gP4XAPsH2BVuXdiv/4POPoffGV8QjP9z1Y4M7svZn+ZHo9xhynXktyKLDbZXK9nzU/VqtdN0/ZBxk6Khg52SrnJ4cxyny+z/k51qm9vxook30015LHnR9fxooIp+5a+VGvmjnN9UO1d7onvmjN4/rXc8TRwpKMKzzx9iKWNVJD1f5c81wE9nfJB3+ou6WQRjeKjkp2K1aBcbzQhnseICCWpfo12MvhrLXufUZWeWIIJMAAAAAAAAA=">
 <style>
 :root{--bg:#080808;--panel:#141414;--panel2:#1d1d1d;--text:#fff;--muted:#c9c9c9;--red:#ff2020;--red2:#b80000;--line:#343434;--ok:#35d07f;--ko:#ff5a5a}
@@ -38,17 +39,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted)}.
 
 /* DEMO intro: camera enters the red O */
 body.intro-lock{overflow:hidden}
-.demo-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;animation:demo-intro-bg 2.25s ease-in forwards}
-.demo-intro-stage{text-align:center;will-change:transform,opacity,filter;transform-origin:87.5% 36%;animation:demo-intro-camera 2.25s cubic-bezier(.7,0,.2,1) forwards}
+.demo-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;animation:demo-intro-bg 2.9s ease-in forwards}
+.demo-intro-stage{text-align:center;will-change:transform,opacity,filter;transform-origin:87.5% 36%;animation:demo-intro-camera 2.9s cubic-bezier(.7,0,.2,1) forwards}
 .demo-intro-word{display:flex;justify-content:center;font-family:Arial Black,Inter,system-ui,sans-serif;font-size:clamp(4.2rem,18vw,11rem);font-weight:950;line-height:.9;letter-spacing:-.04em;color:#fff;text-transform:uppercase}
 .demo-intro-word span{display:block;width:.78em;text-align:center}
-.demo-intro-word .demo-intro-o{color:transparent;-webkit-text-stroke:.075em var(--red);text-shadow:0 0 34px rgba(255,32,32,.75);animation:demo-intro-o 2.25s ease-in-out forwards}
-.demo-intro-rec{display:inline-flex;align-items:center;gap:.55em;margin-top:1.4rem;padding:.55em 1.1em;border:2px solid #3a3a3a;border-radius:999px;color:#fff;font-weight:950;letter-spacing:.28em;animation:demo-intro-rec 2.25s ease-in-out forwards}
+.demo-intro-word .demo-intro-o{color:transparent;-webkit-text-stroke:.075em var(--red);text-shadow:0 0 34px rgba(255,32,32,.75);animation:demo-intro-o 2.9s ease-in-out forwards}
+.demo-intro-rec{display:inline-flex;align-items:center;gap:.55em;margin-top:1.4rem;padding:.55em 1.1em;border:2px solid #3a3a3a;border-radius:999px;color:#fff;font-weight:950;letter-spacing:.28em;animation:demo-intro-rec 2.9s ease-in-out forwards}
 .demo-intro-rec i{width:.72em;height:.72em;border-radius:50%;background:var(--red);box-shadow:0 0 22px var(--red)}
 .demo-intro-skip{position:absolute;right:20px;bottom:20px;border:1px solid #444;border-radius:999px;background:rgba(20,20,20,.82);color:#fff;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
 .demo-intro-skip:hover{border-color:var(--red)}
-@keyframes demo-intro-camera{0%{transform:scale(.78);opacity:0;filter:blur(8px)}18%{transform:scale(1);opacity:1;filter:blur(0)}48%{transform:scale(1.04);opacity:1}82%{transform:scale(16);opacity:1;filter:blur(1px)}100%{transform:scale(34);opacity:0;filter:blur(10px)}}
-@keyframes demo-intro-bg{0%,58%{background:#000}100%{background:transparent;visibility:hidden}}
+@keyframes demo-intro-camera{0%{transform:scale(.78);opacity:0;filter:blur(8px)}14%{transform:scale(1);opacity:1;filter:blur(0)}55%{transform:scale(1.04);opacity:1}86%{transform:scale(16);opacity:1;filter:blur(1px)}100%{transform:scale(34);opacity:0;filter:blur(10px)}}
+@keyframes demo-intro-bg{0%,66%{background:#000}100%{background:transparent;visibility:hidden}}
 @keyframes demo-intro-o{0%,30%{filter:brightness(.75)}42%,58%{filter:brightness(1.65)}100%{filter:brightness(2)}}
 @keyframes demo-intro-rec{0%,28%{opacity:.35;border-color:#333;box-shadow:none}45%,62%{opacity:1;border-color:var(--red);box-shadow:0 0 34px rgba(255,32,32,.55)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.demo-intro{display:none}body.intro-lock{overflow:auto}}
@@ -339,7 +340,7 @@ renderLeaderboard(null);
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
   document.getElementById('demoIntroSkip').addEventListener('click',finish);
   document.addEventListener('keydown',onKey);
-  window.setTimeout(finish,2280);
+  window.setTimeout(finish,2950);
 })();
 </script>
 <script>
