@@ -1,0 +1,46 @@
+{
+  "data": "27 dicembre 2026",
+  "domanda": "Quale notizia ti ha sorpreso di più?",
+  "notizie": [
+    {
+      "luogo": "Regno Unito",
+      "data": "25/12/2026",
+      "titolo": "Wham! da record",
+      "testo": "“Last Christmas” è Christmas Number 1 per la terza volta con la stessa registrazione: mai successo prima.",
+      "fonte": "Official Charts",
+      "fonteUrl": "https://www.officialcharts.com/chart-news/wham-last-christmas-number-1-2026/"
+    },
+    {
+      "luogo": "Stati Uniti",
+      "data": "26/12/2026",
+      "titolo": "Mariah Carey domina",
+      "testo": "25ª settimana al n.1 della Hot 100 e prime 29 posizioni tutte natalizie: è record.",
+      "fonte": "Billboard / Luminate",
+      "fonteUrl": "https://en.playback.gr/mariah-carey-christmas-hot-100-25-weeks/"
+    },
+    {
+      "luogo": "Mondo",
+      "data": "Spotify 24/12/2026",
+      "titolo": "Ariana Grande regina",
+      "testo": "Artista più ascoltata al mondo la vigilia; “Santa Tell Me” oltre 15 milioni di stream in un giorno.",
+      "fonte": "Chart Data / Kworb",
+      "fonteUrl": "https://en.playback.gr/ariana-grande-spotify-christmas-eve-2026/"
+    },
+    {
+      "luogo": "Stati Uniti",
+      "data": "26/12/2026",
+      "titolo": "Olivia Rodrigo n.1",
+      "testo": "Torna in vetta alla Billboard 200: 6 settimane al n.1 nel 2026, più di chiunque altro.",
+      "fonte": "Billboard / Luminate",
+      "fonteUrl": "https://popculturepit.com/olivia-rodrigo-longest-running-number-one-2026/"
+    },
+    {
+      "luogo": "Grammy",
+      "data": "7/02/2027",
+      "titolo": "RAYE davanti a tutti",
+      "testo": "11 nomination ai Grammy, Rosalía seconda con 9. Chi porterà a casa il premio più pesante?",
+      "fonte": "Recording Academy",
+      "fonteUrl": "https://www.grammy.com/news/2027-grammys-nominations-announcement/"
+    }
+  ]
+}
