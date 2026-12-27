@@ -59,31 +59,13 @@ body.intro-lock{overflow:hidden}
 @keyframes demo-intro-rec{0%,28%{opacity:.35;border-color:#333;box-shadow:none}45%,62%{opacity:1;border-color:var(--red);box-shadow:0 0 34px rgba(255,32,32,.55)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.demo-intro{display:none}body.intro-lock{overflow:auto}}
 
-/* DEMO notizie del giorno */
-.news-banner{padding:10px 0 58px}.news-shell{background:linear-gradient(145deg,#200505,#0d0d0d 58%);border:1px solid #6b1111;border-radius:32px;overflow:hidden;box-shadow:0 28px 80px rgba(255,0,0,.14)}
-.news-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px clamp(20px,4vw,38px) 8px}
-.news-top h2{margin:0}.news-top h2 em{color:var(--red);font-style:normal}
-.news-date{border:1px solid #6b1111;background:#210505;color:#ffb3b3;border-radius:999px;padding:8px 13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
-.news-sub{color:var(--muted);padding:0 clamp(20px,4vw,38px);margin:6px 0 18px;max-width:46rem}
-.news-ticker{border-block:1px solid #6b1111;background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-weight:950;text-transform:uppercase;letter-spacing:.05em}
-.news-ticker-track{display:inline-block;padding:9px 0;animation:news-ticker 28s linear infinite}
+/* DEMO ticker notizie del giorno (solo striscia in alto) */
+.news-ticker-track{display:inline-block;padding:9px 0;animation:news-ticker 20s linear infinite}
 @keyframes news-ticker{to{transform:translateX(-50%)}}
-.news-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px clamp(16px,3vw,28px) 8px}
-.news-card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:20px;padding:17px;min-width:0}
-.news-meta{color:#ffb3b3;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
-.news-card h3{font-size:1.12rem;line-height:1.25;margin:9px 0}
-.news-card p{color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
-.news-card a{color:#fff;font-weight:850;text-decoration-color:var(--red);text-underline-offset:3px}
-.news-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px clamp(20px,4vw,38px) 26px}
-.news-cta p{color:var(--muted);font-weight:750;margin:0}
-@media(max-width:900px){.news-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.news-grid{grid-template-columns:1fr}.news-banner{padding-bottom:42px}.news-shell{border-radius:24px}}
 /* Ticker notizie in alto, subito sotto header DEMO REC */
 .top-news-ticker{display:block;background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;text-decoration:none;font-weight:950;text-transform:uppercase;letter-spacing:.05em;font-size:.86rem;border-top:1px solid #6b1111;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 .top-news-ticker .news-ticker-track{display:inline-block;min-width:max-content;padding:8px 0;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.top-news-ticker:hover .news-ticker-track,.top-news-ticker:focus-visible .news-ticker-track{animation-play-state:paused}
-@media(max-width:620px){.top-news-ticker{font-size:.8rem}.top-news-ticker .news-ticker-track{padding:7px 0;animation-duration:22s}}
-@media(prefers-reduced-motion:reduce){.news-ticker-track{animation:none}}
+@media(max-width:620px){.top-news-ticker{font-size:.8rem}.top-news-ticker .news-ticker-track{padding:7px 0;animation-duration:16s}}
 </style>
 </head>
 <body class="intro-lock">
@@ -97,8 +79,8 @@ body.intro-lock{overflow:hidden}
 <noscript><style>.demo-intro{display:none}body.intro-lock{overflow:auto}</style></noscript>
 <header><div class="wrap nav">
 <a class="brand" href="#top" aria-label="DEMO, torna all'inizio"><img src="data:image/webp;base64,UklGRo4FAABXRUJQVlA4IIIFAAAQIgCdASqAAIAAPmEwk0ckIyGhIpmbYIAMCWMA1tgIrrvKBieublm+AHqA2zXmA/Xn9bvfV9C/oAf1X+m9YB6AHlpfuB8Hv7U/uN7Rmaef0/rLfir12Poj17yhf4L8mPyM539rD+3/LdxxuRPuM5iPlm9DD+zcddQA/k/9Q/0v26fKL/ledT6p/Xn4DP5X/Yf+XwABRIfEPiHxD4hy8ihDPOgtKxP/pH+PT7wbGYx9zwa/NetirzhoIfE5G6M5ZNSg4QlZnCqBJZjY53S45OXHRCCcgYL3bRIQd+TNaT8g9Rl/qoBfw7NUB4EnMQ3wTM+qex9svfmC7U/0IZzZ6d93YpRSjWp4tuFjbYfNgh5ygWWdQ6H9D+hmAAD+/N6BzYAAASAEaqJQhilnotPl6tNdTXoaM5WvKajuh4wIljhhBcl75ypHl2lF3XuRjAtywyZt9uVNPKpXY9jIeT75c+qO9CaMJVYuwFuV3NAsfGpUBd32R18QCK3SpxbfjqjGTYN16e0qm0060WxX9HXyov//Pf53/hcW23lVQ4wnk/Qoiwdrva5VztlR2Y6qjS79NwRM5hgPNtL6d848u5fnwc3yiAU1eBtt6xpWdPkDX/vGnHYDxzOT0FuUiPaRjRpJu6gZ9uwVqAzJMwBMVxGk4QluX0FDifnHcuMyGRAJ3O6u3E1gBGstYGIyVHDVrYfiJffkaRc8Yb/FVnktgehHfw22i8iefZH/Ek8QkeeBRExtq8YG5fiPrjA4jqpmd14//xLPJqfHjjhnRDQ6y8PxzYeb/YkQk2pv/aMrvXnd7retpCEmslo59L9HxCdLaXArD0hsTyp2cj25/WGKdsP9mX9yqcZjcUehbQTGHm5agVc1zVYHLQ1NzXcUCVXVBMPgFvVXexTkzy6Nu0RNrtvLAGw+l5qYtMLPo7TP2p9v6LNtSq8eWaW8JDYm/IfP2PQxMWvjxlapXB7d07M6OHy57+lDz/g9/7cqS06Zu7lmZ3BEjK0Ow8F5tIZ2+yQ4f+oZVCHzntT/tmadLo5FUG3v47Rmm9etMptKiXGWGQKmZBKAOQ8OOGwOGhpRa/LKoz8Gvp4ipKmyxvYjGooyCSnmGqGvDNVXM92m4rOam62/JJf7pwwjvFNGj8ibG+GMGhfyU3M2ATmqB+jX/CHnNvDlvUaVtiZ6qD+tKuUdO6WJnC/qBt28Z+PvcrdYNWEYffjX/Bl6TXo4eY3tmfrF0TTLbQb/+CN29k1XHfdzFFhJj0MMQPDG4T71up8QpJvBUrAsAvuWYP6QzZDBBom82zg/ma1BgqyBHJBZQ/Q5yyJpf7kaWW/sJYMFSMal/BWcS6Gs315tcFQ+QdD2aRbebWKfjI7s1WZXO4/9CPJOHA4jsl63/yPrwiYDgBV3ccaqALOrBsdyYdJJalgoFWs/qPk6M4+jUtUIrA6r+JZsscfogy/DqcCLVwyZjHOq6otlly5uTanD8dOPw3eek1GJeys2G26saMcLtDRI+HCosW65k26RQGs+/D3q/WzSyudZZYVXshTCH7YAjeNbdmets/hysrSHjP0DGBfFBkgbb7cX0BldFl/BKFv4ZfzBR/vVGoEUT6N5UcL9D0wRW/jfXIWEUB5dzMtHFDBM549s04gP4XAPsH2BVuXdiv/4POPoffGV8QjP9z1Y4M7svZn+ZHo9xhynXktyKLDbZXK9nzU/VqtdN0/ZBxk6Khg52SrnJ4cxyny+z/k51qm9vxook30015LHnR9fxooIp+5a+VGvmjnN9UO1d7onvmjN4/rXc8TRwpKMKzzx9iKWNVJD1f5c81wE9nfJB3+ou6WQRjeKjkp2K1aBcbzQhnseICCWpfo12MvhrLXufUZWeWIIJMAAAAAAAAA=" alt="">DEMO <span>● REC</span></a>
-<nav class="nav-links" aria-label="Sezioni"><a href="#notizie">Notizie</a><a href="#quiz">Quiz rap</a><a href="#classifica">Classifica</a><a href="#storie">Storie</a><a href="#contatti">Contatti</a></nav>
-</div><a class="top-news-ticker" href="#notizie" aria-label="Notizie del giorno: vai alla sezione Oggi su DEMO"><span class="news-ticker-track" id="newsTicker" aria-hidden="true">Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; </span></a>
+<nav class="nav-links" aria-label="Sezioni"><a href="#quiz">Quiz rap</a><a href="#classifica">Classifica</a><a href="#storie">Storie</a><a href="#contatti">Contatti</a></nav>
+</div><div class="top-news-ticker" role="marquee" aria-label="Notizie del giorno"><span class="news-ticker-track" id="newsTicker" aria-hidden="true">Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; Wham! da record &nbsp;● REC&nbsp; Mariah Carey domina &nbsp;● REC&nbsp; Ariana Grande regina &nbsp;● REC&nbsp; Olivia Rodrigo n.1 &nbsp;● REC&nbsp; RAYE davanti a tutti &nbsp;● REC&nbsp; </span></div>
 </header>
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -111,18 +93,6 @@ body.intro-lock{overflow:hidden}
 <div class="stats" aria-label="DEMO in numeri"><div class="stat"><b>10</b><span>storie della prima serie</span></div><div class="stat"><b>30</b><span>argomenti nel quiz</span></div><div class="stat"><b>1</b><span>domanda divisiva a video</span></div><div class="stat"><b>● REC</b><span>sempre in registrazione</span></div></div>
 </div></div>
 
-<section class="news-banner" id="notizie" aria-labelledby="newsTitle"><div class="wrap"><div class="news-shell">
-<div class="news-top"><h2 id="newsTitle">Oggi su <em>DEMO</em></h2><span class="news-date" id="newsDate">27 dicembre 2026</span></div>
-<p class="news-sub"><strong>5 notizie di musica dal mondo</strong>, verificate e con la data sempre dichiarata. Niente gossip, niente riempitivi: il video esce ogni giorno alle <strong>09:00</strong> su Instagram e TikTok.</p>
-<div class="news-grid" id="newsGrid">
-<article class="news-card"><span class="news-meta">1/5 · Regno Unito · 25/12/2026</span><h3>Wham! da record</h3><p>“Last Christmas” è Christmas Number 1 per la terza volta con la stessa registrazione: mai successo prima.</p><a href="https://www.officialcharts.com/chart-news/wham-last-christmas-number-1-2026/" target="_blank" rel="noopener">Fonte: Official Charts ↗</a></article>
-<article class="news-card"><span class="news-meta">2/5 · Stati Uniti · 26/12/2026</span><h3>Mariah Carey domina</h3><p>25ª settimana al n.1 della Hot 100 e prime 29 posizioni tutte natalizie: è record.</p><a href="https://en.playback.gr/mariah-carey-christmas-hot-100-25-weeks/" target="_blank" rel="noopener">Fonte: Billboard / Luminate ↗</a></article>
-<article class="news-card"><span class="news-meta">3/5 · Mondo · Spotify 24/12/2026</span><h3>Ariana Grande regina</h3><p>Artista più ascoltata al mondo la vigilia; “Santa Tell Me” oltre 15 milioni di stream in un giorno.</p><a href="https://en.playback.gr/ariana-grande-spotify-christmas-eve-2026/" target="_blank" rel="noopener">Fonte: Chart Data / Kworb ↗</a></article>
-<article class="news-card"><span class="news-meta">4/5 · Stati Uniti · 26/12/2026</span><h3>Olivia Rodrigo n.1</h3><p>Torna in vetta alla Billboard 200: 6 settimane al n.1 nel 2026, più di chiunque altro.</p><a href="https://popculturepit.com/olivia-rodrigo-longest-running-number-one-2026/" target="_blank" rel="noopener">Fonte: Billboard / Luminate ↗</a></article>
-<article class="news-card"><span class="news-meta">5/5 · Grammy · 7/02/2027</span><h3>RAYE davanti a tutti</h3><p>11 nomination ai Grammy, Rosalía seconda con 9. Chi porterà a casa il premio più pesante?</p><a href="https://www.grammy.com/news/2027-grammys-nominations-announcement/" target="_blank" rel="noopener">Fonte: Recording Academy ↗</a></article>
-</div>
-<div class="news-cta"><p id="newsQuestion">Quale notizia ti ha sorpreso di più?</p><div class="cta" style="margin:0"><a class="btn primary" href="https://www.instagram.com/dem0rec/" target="_blank" rel="noopener">Guarda su Instagram ↗</a><a class="btn" href="https://www.tiktok.com/@5cosechenonsa1" target="_blank" rel="noopener">Guarda su TikTok ↗</a></div></div>
-</div></div></section>
 
 <section id="quiz"><div class="wrap">
 <div class="section-head"><h2>Vero o falso? Rap italiano</h2><p>Trenta argomenti mescolati, partita libera e spiegazione dopo ogni risposta. Una risposta sbagliata azzera la serie, ma non chiude la partita.</p></div>
@@ -413,26 +383,11 @@ renderLeaderboard(null);
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
    .then(function(data){
      if(!data||!Array.isArray(data.notizie)||!data.notizie.length)return;
-     var grid=document.getElementById('newsGrid');if(!grid)return;
-     grid.textContent='';
-     data.notizie.slice(0,5).forEach(function(n,i){
-       var card=document.createElement('article');card.className='news-card';
-       var meta=document.createElement('span');meta.className='news-meta';
-       meta.textContent=(i+1)+'/'+Math.min(5,data.notizie.length)+' · '+(n.luogo||'')+(n.data?' · '+n.data:'');
-       var h=document.createElement('h3');h.textContent=n.titolo||'';
-       var p=document.createElement('p');p.textContent=n.testo||'';
-       card.append(meta,h,p);
-       if(n.fonte&&/^https:\/\//.test(n.fonteUrl||'')){
-         var a=document.createElement('a');a.href=n.fonteUrl;a.target='_blank';a.rel='noopener';
-         a.textContent='Fonte: '+n.fonte+' ↗';card.appendChild(a);
-       }
-       grid.appendChild(card);
-     });
-     if(data.data)document.getElementById('newsDate').textContent=data.data;
-     if(data.domanda)document.getElementById('newsQuestion').textContent=data.domanda;
-     var titles=data.notizie.slice(0,5).map(function(n){return n.titolo;}).join('  ● REC  ');
-     document.getElementById('newsTicker').textContent=titles+'  ● REC  '+titles+'  ● REC  ';
-   }).catch(function(){/* resta il contenuto statico di riserva */});
+     var titles=data.notizie.slice(0,5).map(function(n){return n.titolo;}).filter(Boolean).join('  ● REC  ');
+     if(!titles)return;
+     var seq=titles+'  ● REC  ';
+     document.getElementById('newsTicker').textContent=seq+seq+seq+seq;
+   }).catch(function(){/* resta il ticker statico di riserva */});
 })();
 </script>
 </body>
