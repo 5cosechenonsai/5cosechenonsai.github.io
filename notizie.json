@@ -1,46 +1,46 @@
 {
-    "data": "28 dicembre 2026",
-    "domanda": "Quale notizia ti ha sorpreso di pi\u00f9?",
+    "data": "29 dicembre 2026",
+    "domanda": "Quale notizia ti ha sorpreso di più?",
     "notizie": [
         {
+            "luogo": "Germania",
+            "data": "27/12/2026",
+            "titolo": "Harry Styles a sorpresa",
+            "testo": "Pubblica Berlin, Berlin: film di oltre 10 minuti dalle sessioni di Berlino, secondo 27 dicembre di fila con una sorpresa.",
+            "fonte": "Billboard",
+            "fonteUrl": "https://billboarddaily.com/news/harry-styles-berlin-berlin-video-1236413701"
+        },
+        {
+            "luogo": "Nigeria / Regno Unito",
             "data": "26/12/2026",
-            "fonte": "Paste Magazine",
-            "fonteUrl": "https://www.pastemagazine.com/article/doja-cat-releases-surprise-mixtape-girljunk",
-            "luogo": "Stati Uniti",
-            "testo": "Pubblica GIRLJUNK: 20 brani mai usciti ufficialmente, lei stessa li chiama leak.",
-            "titolo": "Doja Cat a sorpresa"
+            "titolo": "Dave e Tems oltre 1 miliardo",
+            "testo": "Raindance supera 1 miliardo di stream Spotify: Tems prima artista africana con due brani oltre il miliardo.",
+            "fonte": "DancehallMag",
+            "fonteUrl": "https://www.dancehallmag.com/2026/12/27/news/dave-and-tems-raindance-crosses-1-billion-spotify-streams.html"
         },
         {
-            "data": "Classifica 2/01/2027",
-            "fonte": "Billboard / Luminate",
-            "fonteUrl": "https://billboarddaily.com/news/bing-crosby-first-number-one-album-since-1958-billboard-200",
-            "luogo": "Stati Uniti",
-            "testo": "Ultimate Christmas in vetta alla Billboard 200: prima volta dal 1958, quasi 69 anni di distanza, record.",
-            "titolo": "Bing Crosby torna n.1"
+            "luogo": "Mondo",
+            "data": "27/12/2026",
+            "titolo": "Ashe n.1 globale Spotify",
+            "testo": "Stop The Wedding torna in vetta nel mondo con 3,48 milioni di stream in un giorno.",
+            "fonte": "Headline Planet",
+            "fonteUrl": "https://headlineplanet.com/home/2026/12/28/ashes-stop-the-wedding-returns-to-1-on-global-spotify-streaming-chart-ella-langleys-choosin-texas-leads-in-us/"
         },
         {
-            "data": "25/12/2026",
-            "fonte": "Official Charts",
-            "fonteUrl": "https://www.officialcharts.com/chart-news/christmas-number-1-album-2026-olivia-rodrigo/",
-            "luogo": "Regno Unito",
-            "testo": "The Art Of Loving n.3 a Natale e in top 10 ogni settimana del 2026.",
-            "titolo": "Olivia Dean sempre in top 10"
-        },
-        {
-            "data": "26/12/2026",
-            "fonte": "Album Talks / Kworb",
-            "fonteUrl": "https://albumtalks.com/burna-boy-ends-2026-with-historic-spotify-record-over-60-million-monthly-listeners/",
-            "luogo": "Nigeria",
-            "testo": "Primo artista africano oltre 60 milioni di ascoltatori mensili su Spotify: picco 60,13 milioni.",
-            "titolo": "Burna Boy record africano"
-        },
-        {
-            "data": "Settimana 26/12/2026",
-            "fonte": "Soompi / Billboard",
-            "fonteUrl": "https://www.soompi.com/article/1900685wpp/stray-kids-cortis-txt-ateez-illit-enhypen-p1harmony-newjeans-and-more-sweep-top-spots-on-billboard-world-albums-chart",
             "luogo": "Corea del Sud",
-            "testo": "THIS & THAT torna in vetta agli album mondiali Billboard: nona settimana al n.1, 4 album in classifica.",
-            "titolo": "Stray Kids di nuovo n.1"
+            "data": "28/12/2026",
+            "titolo": "Jung Kook da record",
+            "testo": "Primo dei BTS a 1 miliardo di stream su Melon (1.000.610.000) e primo solista K-pop a 12 miliardi su Spotify.",
+            "fonte": "STARNEWS",
+            "fonteUrl": "https://www.starnewskorea.com/en/music/2026/12/28/2026122807235287920"
+        },
+        {
+            "luogo": "Colombia",
+            "data": "Fine 2026",
+            "titolo": "Karol G regina latina",
+            "testo": "N.1 tra le artiste latine Billboard per l'ottavo anno di fila; album 12 settimane in vetta nel 2026.",
+            "fonte": "Billboard",
+            "fonteUrl": "https://billboarddaily.com/news/top-latin-artists-female-year-end-chart-2026"
         }
     ]
 }
