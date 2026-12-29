@@ -1,46 +1,46 @@
 {
-    "data": "29 dicembre 2026",
+    "data": "30 dicembre 2026",
     "domanda": "Quale notizia ti ha sorpreso di più?",
     "notizie": [
         {
-            "luogo": "Germania",
-            "data": "27/12/2026",
-            "titolo": "Harry Styles a sorpresa",
-            "testo": "Pubblica Berlin, Berlin: film di oltre 10 minuti dalle sessioni di Berlino, secondo 27 dicembre di fila con una sorpresa.",
-            "fonte": "Billboard",
-            "fonteUrl": "https://billboarddaily.com/news/harry-styles-berlin-berlin-video-1236413701"
+            "luogo": "Giamaica / USA",
+            "data": "27-28/12/2026",
+            "titolo": "Popcaan: due sold out a Brooklyn",
+            "testo": "Riempie due volte il Barclays Center al debutto da headliner in un'arena americana e annuncia un nuovo album in arrivo.",
+            "fonte": "REVOLT / Pop Culture Pit",
+            "fonteUrl": "https://popculturepit.com/popcaan-barclays-center-sold-out-twice-new-album/"
         },
         {
-            "luogo": "Nigeria / Regno Unito",
-            "data": "26/12/2026",
-            "titolo": "Dave e Tems oltre 1 miliardo",
-            "testo": "Raindance supera 1 miliardo di stream Spotify: Tems prima artista africana con due brani oltre il miliardo.",
-            "fonte": "DancehallMag",
-            "fonteUrl": "https://www.dancehallmag.com/2026/12/27/news/dave-and-tems-raindance-crosses-1-billion-spotify-streams.html"
-        },
-        {
-            "luogo": "Mondo",
-            "data": "27/12/2026",
-            "titolo": "Ashe n.1 globale Spotify",
-            "testo": "Stop The Wedding torna in vetta nel mondo con 3,48 milioni di stream in un giorno.",
-            "fonte": "Headline Planet",
-            "fonteUrl": "https://headlineplanet.com/home/2026/12/28/ashes-stop-the-wedding-returns-to-1-on-global-spotify-streaming-chart-ella-langleys-choosin-texas-leads-in-us/"
+            "luogo": "Cina",
+            "data": "29/12/2026",
+            "titolo": "Zhou Shen debutta in inglese",
+            "testo": "Pubblica SHEN, primo album tutto in inglese: sei brani con sei produttori internazionali, in dieci ore in vetta mondiale iTunes Albums.",
+            "fonte": "PRNewswire",
+            "fonteUrl": "https://www.thehindubusinessline.com/brandhub/pr-release/zhou-shen-releases-debut-all-english-album-shen-worldwide-embarking-on-a-new-musical-exploration-with-six-international-producers/article71867999.ece/amp/"
         },
         {
             "luogo": "Corea del Sud",
             "data": "28/12/2026",
-            "titolo": "Jung Kook da record",
-            "testo": "Primo dei BTS a 1 miliardo di stream su Melon (1.000.610.000) e primo solista K-pop a 12 miliardi su Spotify.",
-            "fonte": "STARNEWS",
-            "fonteUrl": "https://www.starnewskorea.com/en/music/2026/12/28/2026122807235287920"
+            "titolo": "CORTIS ancora n.1 Hanteo",
+            "testo": "Seconda settimana di fila in vetta alle classifiche Hanteo World e Album, con 13.048 copie vendute in una settimana.",
+            "fonte": "Hanteo News",
+            "fonteUrl": "https://hanteonews.com/en/article/94416"
         },
         {
-            "luogo": "Colombia",
-            "data": "Fine 2026",
-            "titolo": "Karol G regina latina",
-            "testo": "N.1 tra le artiste latine Billboard per l'ottavo anno di fila; album 12 settimane in vetta nel 2026.",
+            "luogo": "Stati Uniti",
+            "data": "29/12/2026",
+            "titolo": "Lady Gaga a 500 settimane",
+            "testo": "The Fame, album del 2008 con Poker Face e Just Dance, raggiunge 500 settimane nella Billboard 200.",
             "fonte": "Billboard",
-            "fonteUrl": "https://billboarddaily.com/news/top-latin-artists-female-year-end-chart-2026"
+            "fonteUrl": "https://billboarddaily.com/news/bing-crosby-mariah-carey-lady-gaga-chart-highlights-jan-2"
+        },
+        {
+            "luogo": "Corea del Sud",
+            "data": "24/12/2026",
+            "titolo": "Jisoo annuncia Blur",
+            "testo": "Primo album solista in uscita il 2 aprile 2027 con la sua etichetta, prima del debutto solista a Coachella.",
+            "fonte": "NME",
+            "fonteUrl": "https://www.nme.com/news/music/blackpinks-jisoo-announces-debut-solo-album-blur-3979962"
         }
     ]
 }
