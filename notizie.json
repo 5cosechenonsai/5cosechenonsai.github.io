@@ -1,46 +1,46 @@
 {
-    "data": "30 dicembre 2026",
+    "data": "31 dicembre 2026",
     "domanda": "Quale notizia ti ha sorpreso di più?",
     "notizie": [
         {
-            "luogo": "Giamaica / USA",
-            "data": "27-28/12/2026",
-            "titolo": "Popcaan: due sold out a Brooklyn",
-            "testo": "Riempie due volte il Barclays Center al debutto da headliner in un'arena americana e annuncia un nuovo album in arrivo.",
-            "fonte": "REVOLT / Pop Culture Pit",
-            "fonteUrl": "https://popculturepit.com/popcaan-barclays-center-sold-out-twice-new-album/"
+            "luogo": "Italia",
+            "data": "30/12/2026",
+            "titolo": "Pinguini: Replay è Disco d'Oro",
+            "testo": "A poche settimane dall'uscita e restando in top 5: per la band è l'11° Disco d'Oro, con 92 Dischi di Platino in carriera.",
+            "fonte": "Radio Subasio",
+            "fonteUrl": "https://www.radiosubasio.it/news/pinguini-tattici-nucleari-concludiamo-il-2026-in-bellezza-replay-e-disco-doro/"
         },
         {
-            "luogo": "Cina",
+            "luogo": "Porto Rico",
             "data": "29/12/2026",
-            "titolo": "Zhou Shen debutta in inglese",
-            "testo": "Pubblica SHEN, primo album tutto in inglese: sei brani con sei produttori internazionali, in dieci ore in vetta mondiale iTunes Albums.",
-            "fonte": "PRNewswire",
-            "fonteUrl": "https://www.thehindubusinessline.com/brandhub/pr-release/zhou-shen-releases-debut-all-english-album-shen-worldwide-embarking-on-a-new-musical-exploration-with-six-international-producers/article71867999.ece/amp/"
-        },
-        {
-            "luogo": "Corea del Sud",
-            "data": "28/12/2026",
-            "titolo": "CORTIS ancora n.1 Hanteo",
-            "testo": "Seconda settimana di fila in vetta alle classifiche Hanteo World e Album, con 13.048 copie vendute in una settimana.",
-            "fonte": "Hanteo News",
-            "fonteUrl": "https://hanteonews.com/en/article/94416"
-        },
-        {
-            "luogo": "Stati Uniti",
-            "data": "29/12/2026",
-            "titolo": "Lady Gaga a 500 settimane",
-            "testo": "The Fame, album del 2008 con Poker Face e Just Dance, raggiunge 500 settimane nella Billboard 200.",
+            "titolo": "Bad Bunny n.1 latino per l'8° anno",
+            "testo": "Primo negli artisti latini Billboard per l'ottavo anno di fila; tour da 472,2 milioni di dollari, 3,1 milioni di biglietti in 57 concerti.",
             "fonte": "Billboard",
-            "fonteUrl": "https://billboarddaily.com/news/bing-crosby-mariah-carey-lady-gaga-chart-highlights-jan-2"
+            "fonteUrl": "https://reelbuzzusa.com/articles/bad-bunny-billboard-top-latin-artists-eighth-straight-year-2026-tour-472-million"
         },
         {
             "luogo": "Corea del Sud",
+            "data": "30/12/2026",
+            "titolo": "IU torna con Unknown Person",
+            "testo": "Sesto album il 4 gennaio 2027, 12 brani con testi tutti suoi; torna nei music show coreani dopo circa sei anni.",
+            "fonte": "allkpop / Yonhap",
+            "fonteUrl": "https://www.allkpop.com/article/2026/12/iu-to-return-to-music-bank-inkigayo-for-first-time-in-6-years"
+        },
+        {
+            "luogo": "Giappone",
             "data": "24/12/2026",
-            "titolo": "Jisoo annuncia Blur",
-            "testo": "Primo album solista in uscita il 2 aprile 2027 con la sua etichetta, prima del debutto solista a Coachella.",
-            "fonte": "NME",
-            "fonteUrl": "https://www.nme.com/news/music/blackpinks-jisoo-announces-debut-solo-album-blur-3979962"
+            "titolo": "Number_i n.1 e n.2 Oricon",
+            "testo": "Occupa primo e secondo posto degli album digitali Oricon 2026 con 3XL in vetta: primo artista a vincere la classifica annuale due volte.",
+            "fonte": "Oricon",
+            "fonteUrl": "https://nantejapan.com/oricon-releases-its-year-end-charts-for-2026/"
+        },
+        {
+            "luogo": "Nigeria",
+            "data": "29/12/2026",
+            "titolo": "Fireboy DML headliner a Lagos",
+            "testo": "Debutto da headliner al National Theatre di Lagos, presentando dal vivo ZUKO!, quinto album, con Seun Kuti sul palco.",
+            "fonte": "NAN / Prime Post",
+            "fonteUrl": "https://www.primepost.ng/2026/12/30/fireboy-dml-thrills-fans-at-zuko-live-concert-in-lagos/"
         }
     ]
 }
