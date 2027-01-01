@@ -1,46 +1,46 @@
 {
-    "data": "31 dicembre 2026",
+    "data": "1 gennaio 2027",
     "domanda": "Quale notizia ti ha sorpreso di più?",
     "notizie": [
         {
             "luogo": "Italia",
-            "data": "30/12/2026",
-            "titolo": "Pinguini: Replay è Disco d'Oro",
-            "testo": "A poche settimane dall'uscita e restando in top 5: per la band è l'11° Disco d'Oro, con 92 Dischi di Platino in carriera.",
-            "fonte": "Radio Subasio",
-            "fonteUrl": "https://www.radiosubasio.it/news/pinguini-tattici-nucleari-concludiamo-il-2026-in-bellezza-replay-e-disco-doro/"
+            "data": "28/12/2026",
+            "titolo": "Sfera Ebbasta torna n.1 FIMI",
+            "testo": "Purosangue torna numero uno degli album FIMI nella settimana di Natale (18-24 dicembre), salendo di due posizioni; n.1 anche tra CD e vinili.",
+            "fonte": "FIMI / Fatti Italiani",
+            "fonteUrl": "https://www.fattitaliani.it/2026/12/classifiche-fimi-sfera-ebbasta-torna-in.html"
         },
         {
-            "luogo": "Porto Rico",
-            "data": "29/12/2026",
-            "titolo": "Bad Bunny n.1 latino per l'8° anno",
-            "testo": "Primo negli artisti latini Billboard per l'ottavo anno di fila; tour da 472,2 milioni di dollari, 3,1 milioni di biglietti in 57 concerti.",
-            "fonte": "Billboard",
-            "fonteUrl": "https://reelbuzzusa.com/articles/bad-bunny-billboard-top-latin-artists-eighth-straight-year-2026-tour-472-million"
+            "luogo": "Giamaica",
+            "data": "30/12/2026",
+            "titolo": "Vybz Kartel n.8 reggae Billboard",
+            "testo": "The Sun debutta al n.8 degli album reggae Billboard: per Vybz Kartel è la 13ª presenza in classifica e la 11ª in top 10.",
+            "fonte": "DancehallMag",
+            "fonteUrl": "https://www.dancehallmag.com/2026/12/30/news/vybz-kartels-the-sun-debuts-at-no-8-on-billboard-reggae-albums-earning-his-13th-entry.html"
         },
         {
             "luogo": "Corea del Sud",
-            "data": "30/12/2026",
-            "titolo": "IU torna con Unknown Person",
-            "testo": "Sesto album il 4 gennaio 2027, 12 brani con testi tutti suoi; torna nei music show coreani dopo circa sei anni.",
-            "fonte": "allkpop / Yonhap",
-            "fonteUrl": "https://www.allkpop.com/article/2026/12/iu-to-return-to-music-bank-inkigayo-for-first-time-in-6-years"
+            "data": "31/12/2026",
+            "titolo": "xikers n.1 album Circle Chart",
+            "testo": "Route Zero: The Calling è n.1 degli album Circle Chart nella settimana 52 (20-26 dicembre) con 24.940 copie.",
+            "fonte": "Circle Chart / allkpop",
+            "fonteUrl": "https://www.allkpop.com/article/2026/12/circle-chart-releases-chart-rankings-for-december-20-to-december-26"
         },
         {
-            "luogo": "Giappone",
-            "data": "24/12/2026",
-            "titolo": "Number_i n.1 e n.2 Oricon",
-            "testo": "Occupa primo e secondo posto degli album digitali Oricon 2026 con 3XL in vetta: primo artista a vincere la classifica annuale due volte.",
-            "fonte": "Oricon",
-            "fonteUrl": "https://nantejapan.com/oricon-releases-its-year-end-charts-for-2026/"
+            "luogo": "Stati Uniti",
+            "data": "30/12/2026",
+            "titolo": "Bruno Mars, record R&B Billboard",
+            "testo": "I Just Might resta n.1 Hot R&B Songs per la 49ª settimana, superando le 48 di Blinding Lights di The Weeknd: è il record della classifica.",
+            "fonte": "Billboard",
+            "fonteUrl": "https://www.musictimes.com/articles/113686/20261231/bruno-mars-breaks-weeknds-billboard-hot-rb-songs-record-49-weeks-no-1.htm"
         },
         {
             "luogo": "Nigeria",
-            "data": "29/12/2026",
-            "titolo": "Fireboy DML headliner a Lagos",
-            "testo": "Debutto da headliner al National Theatre di Lagos, presentando dal vivo ZUKO!, quinto album, con Seun Kuti sul palco.",
-            "fonte": "NAN / Prime Post",
-            "fonteUrl": "https://www.primepost.ng/2026/12/30/fireboy-dml-thrills-fans-at-zuko-live-concert-in-lagos/"
+            "data": "30/12/2026",
+            "titolo": "Davido + Lil Baby, album 2027",
+            "testo": "Davido e Lil Baby hanno confermato un album insieme nel 2027, annunciato dal vivo a Lagos il 21 dicembre, sei anni dopo So Crazy.",
+            "fonte": "DancehallMag",
+            "fonteUrl": "https://www.dancehallmag.com/2026/12/30/news/davido-and-lil-baby-confirm-joint-album-for-2027-after-surprise-lagos-reunion.html"
         }
     ]
 }
